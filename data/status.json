@@ -1,30 +1,35 @@
 {
- "at": "2026-12-02T11:26:52Z",
- "ok": 11,
- "total": 30,
+ "at": "2026-12-02T11:52:09Z",
+ "ok": 227,
+ "total": 545,
  "accounts": {
   "fb:54OMBr": {
    "ok": false,
-   "error": "HTTPError: HTTP Error 400: Bad Request"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:54_ombr": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "yt:54OMBrigade": {
    "ok": true
   },
   "x:54ombr10974": {
    "ok": false,
-   "error": "платформа без публічного лічильника"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "fb:profile.php?id=61573510380300": {
    "ok": false,
-   "error": "HTTPError: HTTP Error 400: Bad Request"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:1mb54ombr.army": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "yt:1mb54ombr": {
    "ok": true
@@ -34,18 +39,21 @@
   },
   "ig:54_incognito__battalion": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "tg:incognitogroup_live": {
    "ok": true
   },
   "fb:bbcnk54": {
    "ok": false,
-   "error": "HTTPError: HTTP Error 400: Bad Request"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:bbcnk54": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "yt:bbcnk54": {
    "ok": true
@@ -55,38 +63,46 @@
   },
   "x:bbcnk54": {
    "ok": false,
-   "error": "платформа без публічного лічильника"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:skylock54ombr": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "fb:medrota54ombr.official": {
    "ok": false,
-   "error": "HTTPError: HTTP Error 400: Bad Request"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:medcompany.54mech_brigade": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "fb:spectr54ombr": {
    "ok": false,
-   "error": "HTTPError: HTTP Error 400: Bad Request"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:spectr54.army": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "tt:54_ombr": {
    "ok": true
   },
   "fb:56brigade": {
    "ok": false,
-   "error": "HTTPError: HTTP Error 400: Bad Request"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:56brigade": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "yt:brigade56": {
    "ok": true
@@ -96,21 +112,2148 @@
   },
   "ig:1sb56ompbr": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "ig:adamahawar": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "tg:AdamakhaBBpS": {
    "ok": true
   },
   "ig:56snipers_ua": {
    "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+   "manual": true,
+   "error": "оновлюється вручну"
   },
   "tt:56brigade": {
    "ok": true
+  },
+  "fb:147oabrDSHV": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:147oabrDSHV": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@147oabrDSHV": {
+   "ok": true
+  },
+  "fb:148Guns": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:148_guns": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:Guns148": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:dshv25opdbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:25op.dbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@dshv25opdbr": {
+   "ok": true
+  },
+  "tg:si4eslavskabrygada": {
+   "ok": true
+  },
+  "tt:25.opdbr": {
+   "ok": true
+  },
+  "fb:45brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:oaembr46": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:46oaembr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@46OAeMBr": {
+   "ok": true
+  },
+  "tg:oaembr46": {
+   "ok": true
+  },
+  "fb:68brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:68brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:68oebr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@68-brigade": {
+   "ok": true
+  },
+  "tg:jagers68": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "tt:68brigade": {
+   "ok": true
+  },
+  "fb:71brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:71_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:71brigade_AFU": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@71brigade": {
+   "ok": true
+  },
+  "tg:brigade71": {
+   "ok": true
+  },
+  "fb:77oaembr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:77oaembr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@77OAEMB": {
+   "ok": true
+  },
+  "tg:oaembr77": {
+   "ok": true
+  },
+  "tt:77oaembr_official": {
+   "ok": true
+  },
+  "fb:79AMBUA": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:79_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@79_brigade": {
+   "ok": true
+  },
+  "tg:odshbr79": {
+   "ok": true
+  },
+  "fb:80brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:80air_assault_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@80BrigadeDSHV": {
+   "ok": true
+  },
+  "tg:brigade80": {
+   "ok": true
+  },
+  "tt:80brigade": {
+   "ok": true
+  },
+  "fb:81oaembr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:81oaembr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@81BrigadeDSHV": {
+   "ok": true
+  },
+  "tg:sloaembr_81": {
+   "ok": true
+  },
+  "tt:81.oaembr": {
+   "ok": true
+  },
+  "fb:profile.php?id=100090346777907": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:82_brigade_82": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@82ODSHBr": {
+   "ok": true
+  },
+  "tg:zsu82odshbr": {
+   "ok": true
+  },
+  "fb:95BRIGADE": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:95_brigada": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:95_brigada": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@95brigade": {
+   "ok": true
+  },
+  "tg:brigade95": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "tt:95brigade": {
+   "ok": true
+  },
+  "fb:100TrVolyn": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:100ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@100_ombr": {
+   "ok": true
+  },
+  "tg:Volyn100obrTrO": {
+   "ok": true
+  },
+  "fb:107Kremenchuk": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:107reabr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:10edelweiss": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:10_edelweiss": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:channel/UCBj-G6K37vpmuNsgaOSJCKA": {
+   "ok": true
+  },
+  "tg:edelweiss10tg": {
+   "ok": true
+  },
+  "tt:10ogshbredelweys": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:110OMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:110th_smbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@110ombr": {
+   "ok": true
+  },
+  "tg:ombr_110": {
+   "ok": true
+  },
+  "tt:110mbrigade": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:115ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:115mech_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@115ombr": {
+   "ok": true
+  },
+  "tg:ZSU_115OMBr": {
+   "ok": true
+  },
+  "fb:116ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:116brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@116Brigade": {
+   "ok": true
+  },
+  "tg:official116brigade": {
+   "ok": true
+  },
+  "fb:117ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:117Ombrzsu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@117ombr": {
+   "ok": true
+  },
+  "tg:per_ignem_et_gladio": {
+   "ok": true
+  },
+  "fb:118ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:118ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tt:118ombr": {
+   "ok": true
+  },
+  "fb:125.lviv.ua": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:125ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@125OVMBr": {
+   "ok": true
+  },
+  "tg:ovmbr125": {
+   "ok": true
+  },
+  "tt:125_ovmbr": {
+   "ok": true
+  },
+  "fb:Kh127br": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:kh127br": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:127ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@Kh127br": {
+   "ok": true
+  },
+  "tg:Kh127br": {
+   "ok": true
+  },
+  "tt:kh127br": {
+   "ok": true
+  },
+  "fb:BrTODnipro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:128_ovmbr_dike_pole": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@128_OVMBr_DikePole": {
+   "ok": true
+  },
+  "tt:128_brigada_tro_zsu": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:brigade128": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:128_th": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@128-9": {
+   "ok": true
+  },
+  "tg:brigade128": {
+   "ok": true
+  },
+  "tt:brigade128": {
+   "ok": true
+  },
+  "fb:129ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:129brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@Kryvyi_Rih_Territorial_defense": {
+   "ok": true
+  },
+  "fb:12ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:12ovmb": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:profile.php?id=100090013104760": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:141ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:141ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@141OMBr": {
+   "ok": true
+  },
+  "tg:ZSU_141OMBr": {
+   "ok": true
+  },
+  "tt:141ombr": {
+   "ok": true
+  },
+  "fb:142brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:142ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:profile.php?id=61555672107495": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@143ombr": {
+   "ok": true
+  },
+  "fb:14ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:14ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:14_ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:channel/UCLaK87jOggYjdpNDssRHLbg": {
+   "ok": true
+  },
+  "tg:brigade_14": {
+   "ok": true
+  },
+  "tt:14ombr": {
+   "ok": true
+  },
+  "fb:150ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:150ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@150ombr": {
+   "ok": true
+  },
+  "fb:151OMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:151_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tt:151_brigade": {
+   "ok": true
+  },
+  "fb:profile.php?id=61552818131899": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:152brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:152brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@152brigade": {
+   "ok": true
+  },
+  "tg:brigade_152": {
+   "ok": true
+  },
+  "tt:152brigade": {
+   "ok": true
+  },
+  "fb:153opbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:153smbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:153rdB": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@153-qc8nt": {
+   "ok": true
+  },
+  "fb:profile.php?id=61554040827875": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:154ombr.media": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:brigade154": {
+   "ok": true
+  },
+  "tt:154brigade": {
+   "ok": true
+  },
+  "fb:155ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:155ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:155ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@155brigade": {
+   "ok": true
+  },
+  "tg:ombr_155": {
+   "ok": true
+  },
+  "tt:155ombr_recruiting": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:156ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:156_ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:156ombr_AFU": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@156ombr": {
+   "ok": true
+  },
+  "tg:OMBR156": {
+   "ok": true
+  },
+  "fb:profile.php?id=61569395080311": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:157ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@157ОМБр": {
+   "ok": true
+  },
+  "tg:ombr157": {
+   "ok": true
+  },
+  "tt:157ombr": {
+   "ok": true
+  },
+  "fb:158ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:158_ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@158ombr": {
+   "ok": true
+  },
+  "fb:profile.php?id=61572215861744": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:159ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@159brigade": {
+   "ok": true
+  },
+  "tg:ombr159": {
+   "ok": true
+  },
+  "fb:160ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:160ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:ombr160": {
+   "ok": true
+  },
+  "fb:profile.php?id=61577768884021": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:162ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:167ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:167ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@167ombr": {
+   "ok": true
+  },
+  "fb:17otbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:17_ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:kryvyirih17otbr": {
+   "ok": true
+  },
+  "fb:1ogtb": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:1_ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@1ovmsbr": {
+   "ok": true
+  },
+  "tg:tankova_brugada": {
+   "ok": true
+  },
+  "fb:21OMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:21ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@21ombr": {
+   "ok": true
+  },
+  "fb:22ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:22ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@22ombr": {
+   "ok": true
+  },
+  "tg:ombr_22": {
+   "ok": true
+  },
+  "tt:22_ombr_": {
+   "ok": true
+  },
+  "fb:23ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:23brygada": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:23rd_the318": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@23омбр": {
+   "ok": true
+  },
+  "tg:brygada23": {
+   "ok": true
+  },
+  "tt:237wp": {
+   "ok": true
+  },
+  "fb:24th.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:24th_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:24th_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@24th_brigade": {
+   "ok": true
+  },
+  "tg:official24ombr": {
+   "ok": true
+  },
+  "tt:24_ombr": {
+   "ok": true
+  },
+  "fb:28mechanizedbrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:28ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:28ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@OMBr28": {
+   "ok": true
+  },
+  "tg:ombr_28": {
+   "ok": true
+  },
+  "tt:28_ombr": {
+   "ok": true
+  },
+  "fb:profile.php?id=61583269777163": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:29ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:channel/UC6emPw3KnC8AxfxK2a9fWKw": {
+   "ok": true
+  },
+  "tt:29.ovmbr": {
+   "ok": true
+  },
+  "fb:30ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:30_ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@30_ombr": {
+   "ok": true
+  },
+  "tg:omb_30": {
+   "ok": true
+  },
+  "tt:30_ombr": {
+   "ok": true
+  },
+  "fb:31ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:31ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@31ombr": {
+   "ok": true
+  },
+  "tg:ombr_31": {
+   "ok": true
+  },
+  "tt:31ombr": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:32OMB": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:32OMBR": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:32ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@steel32ombr": {
+   "ok": true
+  },
+  "tg:ZSU_32_OMBR": {
+   "ok": true
+  },
+  "tt:32ombr": {
+   "ok": true
+  },
+  "fb:33OMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:33ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@33ombr": {
+   "ok": true
+  },
+  "tg:mechanized33": {
+   "ok": true
+  },
+  "tt:33mechanized": {
+   "ok": true
+  },
+  "fb:ab3.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:ab3.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:ab3brigade": {
+   "ok": true
+  },
+  "tt:ab3.brigade": {
+   "ok": true
+  },
+  "fb:Tretia.okrema.tankova.brygada": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:3ironbrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:3ironbrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@3heavy": {
+   "ok": true
+  },
+  "tg:army_3heavy": {
+   "ok": true
+  },
+  "fb:41ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:41okremamekhanizovanabrigada41": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:41mechbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@41ombr": {
+   "ok": true
+  },
+  "tg:ombr41": {
+   "ok": true
+  },
+  "fb:42ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:42th_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:42th_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@42th_ombr": {
+   "ok": true
+  },
+  "tg:ua_42nd_ombr": {
+   "ok": true
+  },
+  "fb:43oabr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:43__oabr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@43_oabr": {
+   "ok": true
+  },
+  "tg:UA_43_oabr": {
+   "ok": true
+  },
+  "tt:43oabr_army": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:profile.php?id=100092925724373": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:43ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@43ombr": {
+   "ok": true
+  },
+  "tg:ombr43": {
+   "ok": true
+  },
+  "fb:profile.php?id=61552027468600": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:44ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@44ombr": {
+   "ok": true
+  },
+  "tg:bbc44ombr": {
+   "ok": true
+  },
+  "fb:profile.php?id=100094668439085": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:47mech_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@47-ombr": {
+   "ok": true
+  },
+  "tg:brygada47": {
+   "ok": true
+  },
+  "fb:4ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:4_ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@4ОВМБр": {
+   "ok": true
+  },
+  "tg:UA_4_tankova": {
+   "ok": true
+  },
+  "tt:4_tankova": {
+   "ok": true
+  },
+  "fb:profile.php?id=61591442764325": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:50ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:channel/UCROIbT8uHz5vRMPCoLXZy7g": {
+   "ok": true
+  },
+  "fb:profile.php?id=100064912951275": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:53brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:53_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:53separateBrig": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@53Brigade": {
+   "ok": true
+  },
+  "tg:brigade_53": {
+   "ok": true
+  },
+  "fb:profile.php?id=61595127924033": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:55ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:57InfantryBrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:57_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@57_OMPBr": {
+   "ok": true
+  },
+  "tg:ompbr57": {
+   "ok": true
+  },
+  "tt:57th_brigade": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:58brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:58_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@58brigade": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "tg:br58ua": {
+   "ok": true
+  },
+  "fb:59.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:59th.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@59brigade": {
+   "ok": true
+  },
+  "tt:59.ompbr": {
+   "ok": true
+  },
+  "fb:5th.SAB": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:5th.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@5th.brigade": {
+   "ok": true
+  },
+  "tg:fifthbrUA": {
+   "ok": true
+  },
+  "tt:5th.brigade": {
+   "ok": true
+  },
+  "fb:5OVMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:5ovmbr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@5ovmbr": {
+   "ok": true
+  },
+  "tg:OVMBr_5": {
+   "ok": true
+  },
+  "fb:60ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:60_ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@60omIbr": {
+   "ok": true
+  },
+  "tg:OMIBr_60": {
+   "ok": true
+  },
+  "fb:61stepova": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:61_stepova": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@61stepova": {
+   "ok": true
+  },
+  "tg:stepova_61": {
+   "ok": true
+  },
+  "fb:62ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:63ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:63ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@63ombr": {
+   "ok": true
+  },
+  "tg:ombr_63": {
+   "ok": true
+  },
+  "tt:63_ombr": {
+   "ok": true
+  },
+  "fb:profile.php?id=100085694807468": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:65ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@65бригадаВеликийЛуг": {
+   "ok": true
+  },
+  "tg:ombr65": {
+   "ok": true
+  },
+  "fb:66ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:66_ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@66OMB": {
+   "ok": true
+  },
+  "tg:OMBR66": {
+   "ok": true
+  },
+  "fb:67ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:67ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:67OMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@67OMBr": {
+   "ok": true
+  },
+  "tg:OMBr67": {
+   "ok": true
+  },
+  "tt:67.ombr.media": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:72.black.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:72.ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:72BlackBrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@72blackbrigade": {
+   "ok": true
+  },
+  "tg:ombr72": {
+   "ok": true
+  },
+  "tt:72.ombr": {
+   "ok": true
+  },
+  "fb:76OMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:profile.php?id=100089986766095": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:92ndSAB": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:92_brygada": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@92OSHBr": {
+   "ok": true
+  },
+  "tg:brigada92_war": {
+   "ok": true
+  },
+  "fb:93OMBr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:93_brygada": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:93ombr1": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@93rdOMBr": {
+   "ok": true
+  },
+  "tg:HolodniyYar_93ombr": {
+   "ok": true
+  },
+  "fb:Prezydentska.Bryhada": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:opbr_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:channel/UCE8YlydF46TR_FoiyP_o4rQ": {
+   "ok": true
+  },
+  "tg:opbr_zsu": {
+   "ok": true
+  },
+  "tt:prezydentska_bryg": {
+   "ok": true
+  },
+  "fb:3012NGU": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:vch3012": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@NGU_3012": {
+   "ok": true
+  },
+  "tg:BrigadeNGU11": {
+   "ok": true
+  },
+  "fb:3057ngu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:profile.php?id=61559047920465": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:ngu_3101": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@3101media": {
+   "ok": true
+  },
+  "fb:profile.php?id=100064855383974": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:ngu_3011": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@ngu_3011": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "tg:ngu_3011": {
+   "ok": true
+  },
+  "fb:ngu2260": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:ngu.2260": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:ngu3033": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:23brigadangu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:channel/UCrY9rydpnz7Tdd1vr1KVXlw": {
+   "ok": true
+  },
+  "tg:khortytsia_23": {
+   "ok": true
+  },
+  "fb:vch3030": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:vch3030": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@25thBrigadePrinceAskold": {
+   "ok": true
+  },
+  "tg:vch3030": {
+   "ok": true
+  },
+  "fb:viiskovachastina3066": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:27_pecherska_ngu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@27brigada_NGU": {
+   "ok": true
+  },
+  "tg:ngu_27brigade": {
+   "ok": true
+  },
+  "fb:NEWS.NGU": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:2gb_ngu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:31BrigadeofNGU": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:3021.ngu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:5brigadeNGU": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:5brigade_ngu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:3005_NGU": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@NGU_3005": {
+   "ok": true
+  },
+  "tg:ngu_3005": {
+   "ok": true
+  },
+  "fb:101tro.Zakarpattya": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:101_tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:teroboronazakrapatya": {
+   "ok": true
+  },
+  "fb:102brygadaTROIvanoFrankivsk": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:102.obrtro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@102ОБрТРО": {
+   "ok": true
+  },
+  "tg:obr102tro": {
+   "ok": true
+  },
+  "fb:oborona.lviv": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:oborona.lviv": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@103ОБрТрО": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "tg:oboronalviv": {
+   "ok": true
+  },
+  "fb:104TROGoryn": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:104trogoryn": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@104TRORivne": {
+   "ok": true
+  },
+  "tg:One04_brigade_Official": {
+   "ok": true
+  },
+  "fb:TRO.TERNOPIL": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:106obrtro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:106obr_tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@106obrtro": {
+   "ok": true
+  },
+  "fb:BrigadeofChernivtsy": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:107obr_tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:108-окрема-бригада-Сил-територіальної-оборони-ЗСУ-100083010146725": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:108_brigadetro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@108БригадаТРО": {
+   "ok": true
+  },
+  "tg:tro_108brigada": {
+   "ok": true
+  },
+  "tt:108_brigadetro": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:donobrtro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:109obrtro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@109obrtro": {
+   "ok": true
+  },
+  "tg:D109ObrTroZsu": {
+   "ok": true
+  },
+  "fb:110tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:260brigadetro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@Запорізька260бригадаТрОХортиця": {
+   "ok": true
+  },
+  "tg:Zaporizkalava": {
+   "ok": true
+  },
+  "fb:luganskTRO": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:111_brigada_tro_zsu": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:Lugansk_111OBr_TrO": {
+   "ok": true
+  },
+  "fb:112btro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:112brygadatro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:brtrokh": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:113obr_tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@113obr_tro": {
+   "ok": true
+  },
+  "tg:OBR113": {
+   "ok": true
+  },
+  "fb:114TerritorialDefenceBrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:114_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@114tro": {
+   "ok": true
+  },
+  "tg:TRO114BRIGADE": {
+   "ok": true
+  },
+  "fb:brigadaA7043": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:brigadaA7043": {
+   "ok": true
+  },
+  "fb:brygada.TrO.Poltava": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:brygada_tro_poltava": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "tg:Poltava_116_brygada_TrO": {
+   "ok": true
+  },
+  "fb:117ObrTrO": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:117tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@117обрТрО": {
+   "ok": true
+  },
+  "tg:trozsusumy117": {
+   "ok": true
+  },
+  "tt:117.obr.tro": {
+   "ok": true
+  },
+  "fb:118obrTro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:118_brygada_tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@ТЕРОБОРОНАЧЕРКАСИ": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "fb:119obtro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:119.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@119army": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "fb:120tro.vin": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:120_obr_tro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@120obrtro": {
+   "ok": true
+  },
+  "tt:120_ob_tro": {
+   "ok": true
+  },
+  "fb:100077884067674": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:121.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:brigada.tro.od.ua": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:122obrtro": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:channel/UCRtimptfbw-HOkl4ATl83Pg": {
+   "ok": true
+  },
+  "tt:122brigada.tro": {
+   "ok": true
+  },
+  "fb:123brigadebps": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:123.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:Bohun.Brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:bohun.brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:BohunBrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@bohun.brigade850": {
+   "ok": true
+  },
+  "tg:bohunbrigade": {
+   "ok": true
+  },
+  "fb:241brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:241brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@241brigade": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "fb:34obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:34_marinebrigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:34obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@34obrmp": {
+   "ok": true
+  },
+  "tt:34_obrmp": {
+   "ok": true
+  },
+  "fb:35obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:35_obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@35obrmp": {
+   "ok": true
+  },
+  "tg:ua_marines_35brigade": {
+   "ok": true
+  },
+  "tt:35marines": {
+   "ok": true
+  },
+  "fb:36obmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:36_obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@36obrmp": {
+   "ok": true
+  },
+  "tg:ua_marines_36brigade": {
+   "ok": true
+  },
+  "tt:36obrmp": {
+   "ok": true
+  },
+  "fb:37obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:37obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:37obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@37obrmp": {
+   "ok": true
+  },
+  "tg:OBRMP37": {
+   "ok": true
+  },
+  "fb:38obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:38obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:38obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@38obrmp_live": {
+   "ok": true
+  },
+  "fb:39brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:39_brigade": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@39brigade": {
+   "ok": true
+  },
+  "tg:Brigade126TDF": {
+   "ok": true
+  },
+  "tt:recruiter_126": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:40obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:official40obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "x:official40obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@40obrmp": {
+   "ok": true
+  },
+  "tg:official40obrmp": {
+   "ok": true
+  },
+  "fb:42obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:42obrmp": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
   }
  }
 }
