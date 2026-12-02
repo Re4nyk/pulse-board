@@ -1,0 +1,346 @@
+{
+ "brigades": [
+  {
+   "id": "54 ОМБр",
+   "name": "54 ОМБр",
+   "color": "#2f6fdf"
+  },
+  {
+   "id": "56 ОМПБр",
+   "name": "56 ОМПБр",
+   "color": "#e0892b"
+  }
+ ],
+ "accounts": [
+  {
+   "id": "fb:54OMBr",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Facebook",
+   "handle": "54OMBr",
+   "url": "https://www.facebook.com/54OMBr",
+   "verified": true
+  },
+  {
+   "id": "ig:54_ombr",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Instagram",
+   "handle": "54_ombr",
+   "url": "https://www.instagram.com/54_ombr/",
+   "verified": true
+  },
+  {
+   "id": "yt:54OMBrigade",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "YouTube",
+   "handle": "@54OMBrigade",
+   "url": "https://www.youtube.com/@54OMBrigade",
+   "verified": true
+  },
+  {
+   "id": "x:54ombr10974",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "X",
+   "handle": "54ombr10974",
+   "url": "https://x.com/54ombr10974",
+   "verified": true
+  },
+  {
+   "id": "fb:profile.php?id=61573510380300",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "1 механізований батальйон",
+   "level": "unit",
+   "platform": "Facebook",
+   "handle": "profile.php?id=61573510380300",
+   "url": "https://www.facebook.com/profile.php?id=61573510380300",
+   "verified": true
+  },
+  {
+   "id": "ig:1mb54ombr.army",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "1 механізований батальйон",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "1mb54ombr.army",
+   "url": "https://www.instagram.com/1mb54ombr.army/",
+   "verified": true
+  },
+  {
+   "id": "yt:1mb54ombr",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "1 механізований батальйон",
+   "level": "unit",
+   "platform": "YouTube",
+   "handle": "@1mb54ombr",
+   "url": "https://www.youtube.com/@1mb54ombr",
+   "verified": true
+  },
+  {
+   "id": "tg:mb54ombr",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "1 механізований батальйон",
+   "level": "unit",
+   "platform": "Telegram",
+   "handle": "mb54ombr",
+   "url": "https://t.me/mb54ombr",
+   "verified": true
+  },
+  {
+   "id": "ig:54_incognito__battalion",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Мотопіхотний батальйон «Incognito»",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "54_incognito__battalion",
+   "url": "https://www.instagram.com/54_incognito__battalion/",
+   "verified": true
+  },
+  {
+   "id": "tg:incognitogroup_live",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Мотопіхотний батальйон «Incognito»",
+   "level": "unit",
+   "platform": "Telegram",
+   "handle": "incognitogroup_live",
+   "url": "https://t.me/incognitogroup_live",
+   "verified": true
+  },
+  {
+   "id": "fb:bbcnk54",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "ББС «Небесна Кара»",
+   "level": "unit",
+   "platform": "Facebook",
+   "handle": "bbcnk54",
+   "url": "https://www.facebook.com/bbcnk54",
+   "verified": true
+  },
+  {
+   "id": "ig:bbcnk54",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "ББС «Небесна Кара»",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "bbcnk54",
+   "url": "https://www.instagram.com/bbcnk54/",
+   "verified": true
+  },
+  {
+   "id": "yt:bbcnk54",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "ББС «Небесна Кара»",
+   "level": "unit",
+   "platform": "YouTube",
+   "handle": "@bbcnk54",
+   "url": "https://www.youtube.com/@bbcnk54",
+   "verified": true
+  },
+  {
+   "id": "tg:bbcnk54",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "ББС «Небесна Кара»",
+   "level": "unit",
+   "platform": "Telegram",
+   "handle": "bbcnk54",
+   "url": "https://t.me/bbcnk54",
+   "verified": true
+  },
+  {
+   "id": "x:bbcnk54",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "ББС «Небесна Кара»",
+   "level": "unit",
+   "platform": "X",
+   "handle": "bbcnk54",
+   "url": "https://x.com/bbcnk54",
+   "verified": true
+  },
+  {
+   "id": "ig:skylock54ombr",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Батальйон ППО",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "skylock54ombr",
+   "url": "https://www.instagram.com/skylock54ombr/",
+   "verified": true
+  },
+  {
+   "id": "fb:medrota54ombr.official",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Медична рота",
+   "level": "unit",
+   "platform": "Facebook",
+   "handle": "medrota54ombr.official",
+   "url": "https://www.facebook.com/medrota54ombr.official",
+   "verified": true
+  },
+  {
+   "id": "ig:medcompany.54mech_brigade",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Медична рота",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "medcompany.54mech_brigade",
+   "url": "https://www.instagram.com/medcompany.54mech_brigade/",
+   "verified": true
+  },
+  {
+   "id": "fb:spectr54ombr",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Рота РЕБ «Спектр»",
+   "level": "unit",
+   "platform": "Facebook",
+   "handle": "spectr54ombr",
+   "url": "https://www.facebook.com/spectr54ombr",
+   "verified": true
+  },
+  {
+   "id": "ig:spectr54.army",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Рота РЕБ «Спектр»",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "spectr54.army",
+   "url": "https://www.instagram.com/spectr54.army",
+   "verified": true
+  },
+  {
+   "id": "tt:54_ombr",
+   "group": "ours",
+   "brigade": "54 ОМБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "TikTok",
+   "handle": "54_ombr",
+   "url": "https://www.tiktok.com/@54_ombr",
+   "verified": false
+  },
+  {
+   "id": "fb:56brigade",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Facebook",
+   "handle": "56brigade",
+   "url": "https://www.facebook.com/56brigade",
+   "verified": true
+  },
+  {
+   "id": "ig:56brigade",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Instagram",
+   "handle": "56brigade",
+   "url": "https://www.instagram.com/56brigade",
+   "verified": true
+  },
+  {
+   "id": "yt:brigade56",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "YouTube",
+   "handle": "@brigade56",
+   "url": "https://www.youtube.com/@brigade56",
+   "verified": true
+  },
+  {
+   "id": "tg:brigade56_official",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Telegram",
+   "handle": "brigade56_official",
+   "url": "https://t.me/brigade56_official",
+   "verified": true
+  },
+  {
+   "id": "ig:1sb56ompbr",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "1 стрілецький батальйон",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "1sb56ompbr",
+   "url": "https://www.instagram.com/1sb56ompbr/",
+   "verified": true
+  },
+  {
+   "id": "ig:adamahawar",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "ББС «Адамаха»",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "adamahawar",
+   "url": "https://www.instagram.com/adamahawar/",
+   "verified": true
+  },
+  {
+   "id": "tg:AdamakhaBBpS",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "ББС «Адамаха»",
+   "level": "unit",
+   "platform": "Telegram",
+   "handle": "AdamakhaBBpS",
+   "url": "https://t.me/AdamakhaBBpS",
+   "verified": true
+  },
+  {
+   "id": "ig:56snipers_ua",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "Снайперський взвод",
+   "level": "unit",
+   "platform": "Instagram",
+   "handle": "56snipers_ua",
+   "url": "https://www.instagram.com/56snipers_ua",
+   "verified": true
+  },
+  {
+   "id": "tt:56brigade",
+   "group": "ours",
+   "brigade": "56 ОМПБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "TikTok",
+   "handle": "56brigade",
+   "url": "https://www.tiktok.com/@56brigade",
+   "verified": false
+  }
+ ]
+}

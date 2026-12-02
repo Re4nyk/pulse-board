@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1720">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse">
+<title>Pulse</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="vendor/gridstack.min.css">
+<link rel="stylesheet" href="vendor/gridstack-extra.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate" hidden></div>
+
+<header class="top">
+  <div class="brand">Pulse</div>
+  <nav class="tabs" id="tabs" aria-label="Вкладки"></nav>
+  <div class="actions">
+    <button class="btn" id="btn-add" hidden>+ Віджет</button>
+    <button class="btn" id="btn-edit" aria-pressed="false">Редагувати</button>
+    <button class="btn icon" id="btn-menu" aria-label="Меню">⋯</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <button data-act="tab-add">Нова вкладка</button>
+  <button data-act="tab-rename">Перейменувати вкладку</button>
+  <button data-act="tab-delete">Видалити вкладку</button>
+  <hr>
+  <button data-act="export">Копіювати макет (для іншого пристрою)</button>
+  <button data-act="import">Вставити макет</button>
+  <button data-act="reset">Повернути макет за замовчуванням</button>
+</div>
+
+<main>
+  <p class="meta" id="meta">Завантаження даних…</p>
+  <div class="grid-stack" id="grid"></div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form">
+    <h2 id="dlg-title">Налаштування</h2>
+    <div id="dlg-body"></div>
+    <div class="dlg-actions">
+      <button value="cancel" class="btn">Скасувати</button>
+      <button value="ok" class="btn primary" id="dlg-ok">Зберегти</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="vendor/gridstack-all.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
