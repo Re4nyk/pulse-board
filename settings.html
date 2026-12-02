@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1720">
+<title>Pulse · Акаунти</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .set { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { margin: 0; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); max-width: 75ch; }
+  .row-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .acc { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .acc th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; padding: 6px; border-bottom: 1px solid var(--line); }
+  .acc td { padding: 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .acc input[type=text], .acc input[type=url], .acc select { width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 8px; min-width: 110px; }
+  .acc input[type=url] { min-width: 260px; }
+  .acc .plat { font-weight: 600; white-space: nowrap; }
+  .acc .bad { color: var(--down); font-size: 11px; }
+  .acc tr.changed td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .tbl-scroll { overflow-x: auto; }
+  .tok { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tok input[type=password] { flex: 1; min-width: 240px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px; }
+  ol.steps { margin: 0; padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .msg { font-weight: 600; }
+  .msg.ok { color: var(--up); } .msg.err { color: var(--down); }
+  .back { text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand back" href="./">← Pulse</a>
+  <div class="tabs"><span class="tab on">Акаунти</span></div>
+</header>
+<main>
+  <div class="set">
+    <section class="card" id="how">
+      <h2>Як додати або виправити акаунт</h2>
+      <ol class="steps">
+        <li>Вставте посилання на сторінку (Telegram, YouTube, Instagram, Facebook, TikTok, Threads або X). Платформа визначиться сама.</li>
+        <li>Оберіть бригаду й впишіть підрозділ. Для офіційних сторінок самої бригади залиште «Бригада (штаб)».</li>
+        <li>Натисніть «Зберегти на GitHub». Нові цифри з'являться після найближчого щоденного збору або після кнопки «Оновити цифри зараз».</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="row-tools">
+        <h2 style="flex:1">Акаунти 54 і 56 бригад</h2>
+        <button class="btn" id="add">+ Додати акаунт</button>
+      </div>
+      <div class="tbl-scroll">
+        <table class="acc">
+          <thead><tr><th>Бригада</th><th>Підрозділ</th><th>Посилання</th><th>Платформа</th><th>Підтв.</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Збереження</h2>
+      <p>Сайт зберігає зміни у ваш репозиторій GitHub. Для цього потрібен ключ доступу лише до цього репозиторію. Ключ залишається у вашому браузері й надсилається тільки на api.github.com.</p>
+      <details>
+        <summary>Як отримати ключ (одноразово, 2 хвилини)</summary>
+        <ol class="steps">
+          <li>Відкрийте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li>Token name: будь-яка назва. Expiration: на ваш розсуд (наприклад, 1 рік).</li>
+          <li>Repository access: <b>Only select repositories</b> → pulse-board.</li>
+          <li>Permissions → Repository permissions: <b>Contents: Read and write</b>, <b>Actions: Read and write</b> (для кнопки «Оновити цифри зараз»).</li>
+          <li>Generate token, скопіюйте його і вставте нижче.</li>
+        </ol>
+      </details>
+      <div class="tok">
+        <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" aria-label="Ключ GitHub">
+        <label class="chk"><input type="checkbox" id="remember"> <span>Запам'ятати на цьому пристрої</span></label>
+      </div>
+      <div class="row-tools">
+        <button class="btn primary" id="save">Зберегти на GitHub</button>
+        <button class="btn" id="run">Оновити цифри зараз</button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

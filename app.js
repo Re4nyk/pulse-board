@@ -111,6 +111,33 @@
     return [...last.values()];
   }
 
+  // Change of a total over the last `days` days; null until history reaches back that far.
+  function change(accs, m, days) {
+    const d = lastDate();
+    if (!d || !days) return null;
+    const from = addDays(d, -days);
+    if (!D.snaps.length || D.snaps[0].date > from) return null;
+    let s = 0, n = 0;
+    for (const a of accs) {
+      const v = valueAt(a.id, m, d), p = valueAt(a.id, m, from);
+      if (v != null && p != null) { s += v - p; n++; }
+    }
+    return n ? s : null;
+  }
+  const signed = (x) => (x > 0 ? '+' : x < 0 ? '−' : '±') + fmt(Math.abs(x));
+  const periodWord = (days) => (days === 7 ? 'за тиждень' : days === 30 ? 'за місяць' : `за ${days} дн.`);
+  function deltaEl(x, days, cls = '') {
+    if (!days) return null;
+    if (x == null) return el('span', { class: 'delta none ' + cls, title: `Зміна ${periodWord(days)} з'явиться, коли накопичиться історія`, text: '…' });
+    return el('span', { class: 'delta ' + (x > 0 ? 'up' : x < 0 ? 'down' : 'flat') + ' ' + cls, title: `Зміна ${periodWord(days)}`, text: signed(x) });
+  }
+  function historyNote(days) {
+    const d = lastDate();
+    if (!days || !d || !D.snaps.length) return null;
+    const need = Math.ceil((new Date(addDays(d, -days)) - new Date(D.snaps[0].date)) / 864e5);
+    return need > 0 ? `Зміна ${periodWord(days)} з'явиться приблизно через ${need} дн. щоденних оновлень.` : null;
+  }
+
   // ---------------------------------------------------------------- widgets
   const F_COMMON = ['title', 'group', 'brigades', 'platforms', 'level', 'verified'];
   const W = {
@@ -127,56 +154,69 @@
           el('div', { class: 'kpi-num', text: short(v), title: fmt(v) }),
           el('div', { class: 'kpi-sub' },
             delta == null ? el('span', { class: 'muted', text: 'ще немає історії' })
-              : el('span', { class: delta >= 0 ? 'up' : 'down', text: (delta >= 0 ? '▲ +' : '▼ ') + fmt(delta) + ` за ${s.compare} дн.` })),
+              : el('span', {}, deltaEl(delta, s.compare), el('span', { class: 'muted', text: ' ' + periodWord(s.compare) }))),
           el('div', { class: 'kpi-foot muted', text: `${accs.length} акаунт(ів)` }));
+        body.title = `${accs.length} акаунт(ів), точне значення: ${fmt(v)}`;
       },
     },
     line: {
-      name: 'Графік у часі', size: { w: 12, h: 4 }, fields: [...F_COMMON, 'metric', 'groupBy', 'bucket', 'period'],
-      defaults: { title: 'Підписники по тижнях', metric: 'f', groupBy: 'brigade', bucket: 'week', period: 0 },
+      name: 'Графік у часі', size: { w: 12, h: 4 }, fields: [...F_COMMON, 'metric', 'groupBy', 'bucket', 'period', 'change'],
+      defaults: { title: 'Підписники по тижнях', metric: 'f', groupBy: 'brigade', bucket: 'week', period: 0, change: 7 },
       render(body, s, ctx) {
         const accs = pick(s), xs = buckets(s.bucket, s.period);
         const groups = new Map();
         for (const a of accs) { const k = keyOf(a, s.groupBy); (groups.get(k) || groups.set(k, []).get(k)).push(a); }
         const sets = [...groups.entries()].sort().map(([k, g], i) => ({
-          label: labelOf(k, s.groupBy), data: xs.map((d) => total(g, s.metric, d)),
+          label: labelOf(k, s.groupBy), data: xs.map((d) => total(g, s.metric, d)), delta: change(g, s.metric, s.change),
           borderColor: colorOf(k, s.groupBy, i), backgroundColor: colorOf(k, s.groupBy, i),
           tension: 0, pointRadius: xs.length > 40 ? 0 : 3, spanGaps: true,
-        }));
+        })).filter((d) => d.data.some((v) => v != null));
+        const foot = s.change ? el('div', { class: 'deltas' },
+          el('span', { class: 'muted', text: 'Зміна ' + periodWord(s.change) + ':' }),
+          sets.map((d) => el('span', { class: 'delta-item' }, el('i', { style: `background:${d.borderColor}` }), el('span', { text: d.label + ' ' }), deltaEl(d.delta, s.change)))) : null;
         chart(ctx, body, { type: 'line', data: { labels: xs.map(ddmm), datasets: sets } },
-          xs.length < 2 ? 'Поки є лише один знімок. Лінія з’явиться після наступних оновлень.' : null);
+          xs.length < 2 ? 'Поки є лише один знімок. Лінія з’явиться після наступних оновлень.' : historyNote(s.change), foot);
       },
     },
     bar: {
-      name: 'Стовпчики', size: { w: 6, h: 4 }, fields: [...F_COMMON, 'metric', 'groupBy', 'split'],
-      defaults: { title: 'Підписники за платформами', metric: 'f', groupBy: 'platform', split: 'brigade' },
+      name: 'Стовпчики', size: { w: 6, h: 4 }, fields: [...F_COMMON, 'metric', 'groupBy', 'split', 'change'],
+      defaults: { title: 'Підписники за платформами', metric: 'f', groupBy: 'platform', split: 'brigade', change: 7 },
       render(body, s, ctx) {
         const d = lastDate(), accs = pick(s).filter((a) => valueAt(a.id, s.metric, d) != null);
         const cats = [...new Set(accs.map((a) => keyOf(a, s.groupBy)))];
         const splits = s.split === 'none' ? ['Разом'] : [...new Set(accs.map((a) => keyOf(a, s.split)))].sort();
-        const val = (c, sp) => total(accs.filter((a) => keyOf(a, s.groupBy) === c && (s.split === 'none' || keyOf(a, s.split) === sp)), s.metric, d);
+        const of = (c, sp) => accs.filter((a) => keyOf(a, s.groupBy) === c && (s.split === 'none' || keyOf(a, s.split) === sp));
+        const val = (c, sp) => total(of(c, sp), s.metric, d);
+        const stacked = s.split === 'platform';
         cats.sort((a, b) => (splits.reduce((t, sp) => t + (val(b, sp) || 0), 0)) - (splits.reduce((t, sp) => t + (val(a, sp) || 0), 0)));
         const sets = splits.map((sp, i) => ({
           label: sp, data: cats.map((c) => val(c, sp)),
+          deltas: !s.change ? null : stacked
+            ? (i === splits.length - 1 ? cats.map((c) => change(accs.filter((a) => keyOf(a, s.groupBy) === c), s.metric, s.change)) : null)
+            : cats.map((c) => change(of(c, sp), s.metric, s.change)),
           backgroundColor: s.split === 'none' ? cats.map((c, j) => colorOf(c, s.groupBy, j)) : colorOf(sp, s.split, i),
           borderRadius: 3,
         }));
         chart(ctx, body, {
           type: 'bar', data: { labels: cats.map((c) => labelOf(c, s.groupBy)), datasets: sets },
-          options: { indexAxis: 'y', plugins: { legend: { display: s.split !== 'none' } },
-            ...(s.split === 'platform' ? { scales: { x: { stacked: true }, y: { stacked: true } } } : {}) },
-        });
+          options: { indexAxis: 'y', plugins: { legend: { display: s.split !== 'none' } }, layout: { padding: { right: s.change ? 64 : 8 } },
+            ...(stacked ? { scales: { x: { stacked: true }, y: { stacked: true } } } : {}) },
+          plugins: s.change ? [barDeltaPlugin] : [],
+          days: s.change,
+        }, historyNote(s.change));
       },
     },
     ranking: {
-      name: 'Рейтинг (топ)', size: { w: 6, h: 5 }, fields: [...F_COMMON, 'metric', 'rankOf', 'rankBy', 'limit', 'period'],
-      defaults: { title: 'Топ акаунтів', metric: 'f', rankOf: 'account', rankBy: 'value', limit: 10, period: 30 },
+      name: 'Рейтинг (топ)', size: { w: 6, h: 5 }, fields: [...F_COMMON, 'metric', 'rankOf', 'rankBy', 'limit', 'change'],
+      defaults: { title: 'Топ акаунтів', metric: 'f', rankOf: 'account', rankBy: 'value', limit: 10, change: 7 },
       render(body, s) {
         const d = lastDate();
-        const from = d ? addDays(d, -(s.period || 30)) : null;
+        const days = s.change || (s.rankBy === 'growth' ? (s.period || 30) : 0);
+        const hasHist = days && D.snaps.length && D.snaps[0].date <= addDays(d, -days);
+        const from = d && days ? addDays(d, -days) : null;
         let rows = pick(s).map((a) => {
           const v = valueAt(a.id, s.metric, d), p = valueAt(a.id, s.metric, from);
-          return { a, v, g: v != null && p != null ? v - p : null, label: accLabel(a), url: a.url, ours: (a.group || 'ours') === 'ours' };
+          return { a, v, g: hasHist && v != null && p != null ? v - p : null, label: accLabel(a), url: a.url, ours: (a.group || 'ours') === 'ours' };
         }).filter((r) => r.v != null);
         if (s.rankOf === 'brigade') {
           const m = new Map();
@@ -191,7 +231,7 @@
           .sort((x, y) => (s.rankBy === 'growth' ? (y.g ?? -Infinity) - (x.g ?? -Infinity) : y.v - x.v))
           .slice(0, s.limit);
         if (s.rankBy === 'growth' && rows.every((r) => r.g == null)) {
-          body.replaceChildren(el('p', { class: 'muted', text: `Приріст за ${s.period || 30} дн. з'явиться, коли накопичиться історія щоденних оновлень.` }));
+          body.replaceChildren(el('p', { class: 'muted', text: historyNote(days) || 'Приріст з\u2019явиться, коли накопичиться історія щоденних оновлень.' }));
           return;
         }
         const max = Math.max(1, ...rows.map((r) => (s.rankBy === 'growth' ? Math.abs(r.g || 0) : r.v)));
@@ -202,20 +242,23 @@
             el('span', { class: 'rank-name' },
               el('a', { class: r.ours ? 'ours' : null, href: r.url && /^https:\/\//.test(r.url) ? r.url : null, target: '_blank', rel: 'noopener noreferrer', text: r.label, title: r.parts ? r.parts.join(' · ') : null }),
               el('span', { class: 'rank-bar', style: `width:${(Math.abs(x || 0) / max) * 100}%;background:${r.ours ? brigadeColor(r.a.brigade) : 'var(--muted)'}` })),
-            el('span', { class: 'rank-v', text: s.rankBy === 'growth' ? (x == null ? '—' : (x >= 0 ? '+' : '') + fmt(x)) : short(x) }));
+            el('span', { class: 'rank-v' },
+              s.rankBy === 'growth' ? deltaEl(x, days || 30) : el('span', { text: short(x) }),
+              s.rankBy !== 'growth' && s.change ? deltaEl(r.g, s.change, 'small') : null));
         })));
         if (!rows.length) body.replaceChildren(el('p', { class: 'muted', text: 'Немає акаунтів за цими фільтрами.' }));
       },
     },
     table: {
-      name: 'Таблиця акаунтів', size: { w: 12, h: 6 }, fields: [...F_COMMON],
-      defaults: { title: 'Усі акаунти' },
+      name: 'Таблиця акаунтів', size: { w: 12, h: 6 }, fields: [...F_COMMON, 'change'],
+      defaults: { title: 'Усі акаунти', change: 7 },
       render(body, s) {
-        const d = lastDate(), w7 = d ? addDays(d, -7) : null;
+        const days = s.change || 7;
+        const d = lastDate(), w7 = d ? addDays(d, -days) : null;
         const rows = pick(s).sort((a, b) => a.brigade.localeCompare(b.brigade) || (valueAt(b.id, 'f', d) || 0) - (valueAt(a.id, 'f', d) || 0));
         const th = (t, n) => el('th', { class: n ? 'n' : null, text: t });
         body.replaceChildren(el('div', { class: 'tbl-wrap' }, el('table', { class: 'tbl' },
-          el('thead', {}, el('tr', {}, th('Бригада'), th('Підрозділ'), th('Платформа'), th('Акаунт'), th('Підписники', 1), th('За 7 дн.', 1), th('Перегляди', 1))),
+          el('thead', {}, el('tr', {}, th('Бригада'), th('Підрозділ'), th('Платформа'), th('Акаунт'), th('Підписники', 1), th('Зміна ' + periodWord(days), 1), th('Перегляди', 1))),
           el('tbody', {}, rows.map((a) => {
             const v = valueAt(a.id, 'f', d), p = valueAt(a.id, 'f', w7);
             const g = v != null && p != null && D.snaps.some((x) => x.date <= w7) ? v - p : null;
@@ -225,7 +268,7 @@
               el('td', {}, el('a', { href: /^https:\/\//.test(a.url) ? a.url : null, target: '_blank', rel: 'noopener noreferrer', text: a.handle }),
                 a.verified ? null : el('span', { class: 'pill', text: 'не підтв.' })),
               el('td', { class: 'n', text: v == null ? 'н/д' : fmt(v) }),
-              el('td', { class: 'n ' + (g > 0 ? 'up' : g < 0 ? 'down' : ''), text: g == null ? '' : (g >= 0 ? '+' : '') + fmt(g) }),
+              el('td', { class: 'n' }, g == null ? null : deltaEl(g, days)),
               el('td', { class: 'n', text: views == null ? '' : fmt(views) + (valueAt(a.id, 'tv', d) != null ? '' : ' / доп.') }));
           })))));
       },
@@ -254,12 +297,33 @@
     },
   };
 
-  function chart(ctx, body, cfg, empty) {
+  const barDeltaPlugin = {
+    id: 'deltas',
+    afterDatasetsDraw(c) {
+      const { ctx } = c;
+      const css = getComputedStyle(document.documentElement);
+      ctx.save();
+      ctx.font = '600 11px ' + css.getPropertyValue('--font');
+      ctx.textBaseline = 'middle';
+      c.data.datasets.forEach((ds, i) => {
+        if (!ds.deltas || !c.isDatasetVisible(i)) return;
+        c.getDatasetMeta(i).data.forEach((bar, j) => {
+          const x = ds.deltas[j];
+          if (x == null) return;
+          ctx.fillStyle = css.getPropertyValue(x > 0 ? '--up' : x < 0 ? '--down' : '--muted').trim();
+          ctx.fillText(signed(x), bar.x + 5, bar.y);
+        });
+      });
+      ctx.restore();
+    },
+  };
+
+  function chart(ctx, body, cfg, empty, foot) {
     if (ctx.chart) { ctx.chart.destroy(); ctx.chart = null; }
     const css = getComputedStyle(document.documentElement);
     const fg = css.getPropertyValue('--muted').trim(), grid = css.getPropertyValue('--line').trim();
     const canvas = el('canvas');
-    body.replaceChildren(...[el('div', { class: 'chart-box' }, canvas), empty ? el('p', { class: 'chart-note', text: empty }) : null].filter(Boolean));
+    body.replaceChildren(...[el('div', { class: 'chart-box' }, canvas), foot || null, empty ? el('p', { class: 'chart-note', text: empty }) : null].filter(Boolean));
     const o = cfg.options || {};
     const scaleCfg = { ticks: { color: fg, callback: undefined }, grid: { color: grid } };
     const valAxis = o.indexAxis === 'y' ? 'x' : 'y';
@@ -268,7 +332,10 @@
       interaction: { mode: 'nearest', intersect: false },
       plugins: {
         legend: { labels: { color: fg, boxWidth: 12 }, ...(o.plugins && o.plugins.legend) },
-        tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${fmt(c.parsed[valAxis])}` } },
+        tooltip: { callbacks: { label: (c) => {
+          const dl = c.dataset.deltas && c.dataset.deltas[c.dataIndex];
+          return `${c.dataset.label}: ${fmt(c.parsed[valAxis])}` + (dl != null && cfg.days ? ` (${signed(dl)} ${periodWord(cfg.days)})` : '');
+        } } },
       },
       scales: {
         x: { ...scaleCfg, stacked: !!(o.scales && o.scales.x && o.scales.x.stacked), ticks: { color: fg, ...(valAxis === 'x' ? { callback: (v) => short(v) } : {}) } },
@@ -306,14 +373,14 @@
         ] },
         { id: 'units', name: 'Підрозділи', widgets: [
           W_('bar', { x: 0, y: 0, w: 12, h: 6 }, { title: 'Підписники за підрозділами', groupBy: 'unit', split: 'platform' }),
-          W_('ranking', { x: 0, y: 6, w: 6, h: 5 }, { title: 'Найбільший приріст за 30 днів', rankBy: 'growth', period: 30 }),
+          W_('ranking', { x: 0, y: 6, w: 6, h: 5 }, { title: 'Найбільший приріст за 30 днів', rankBy: 'growth', change: 30 }),
           W_('table', { x: 6, y: 6, w: 6, h: 5 }, { title: 'Акаунти підрозділів', level: 'unit' }),
         ] },
         { id: 'ukraine', name: 'Україна: топ-20', widgets: [
           W_('ranking', { x: 0, y: 0, w: 6, h: 9 }, { title: 'Топ-20 бригад України (усі платформи)', group: 'ua', rankOf: 'brigade', limit: 20, verified: false }),
           W_('ranking', { x: 6, y: 0, w: 6, h: 9 }, { title: 'Топ-20 бригад у Telegram', group: 'ua', rankOf: 'brigade', platforms: ['Telegram'], limit: 20, verified: false }),
           W_('ranking', { x: 0, y: 9, w: 6, h: 9 }, { title: 'Топ-20 бригад на YouTube', group: 'ua', rankOf: 'brigade', platforms: ['YouTube'], limit: 20, verified: false }),
-          W_('ranking', { x: 6, y: 9, w: 6, h: 9 }, { title: 'Найбільший приріст за 30 днів', group: 'ua', rankOf: 'brigade', rankBy: 'growth', limit: 20, verified: false }),
+          W_('ranking', { x: 6, y: 9, w: 6, h: 9 }, { title: 'Найбільший приріст за 30 днів', group: 'ua', rankOf: 'brigade', rankBy: 'growth', change: 30, limit: 20, verified: false }),
         ] },
         { id: 'all', name: 'Таблиця', widgets: [
           W_('table', { x: 0, y: 0, w: 12, h: 8 }, { title: 'Усі акаунти', verified: false }),
@@ -333,6 +400,9 @@
           const i = x.tabs.findIndex((t) => t.id === 'ukraine');
           if (i >= 0) x.tabs[i] = fresh; else x.tabs.push(fresh);
           x.ver = LAYOUT_VER;
+        }
+        for (const t of x.tabs) for (const w of t.widgets || []) {
+          if (w.type === 'ranking' && w.settings && w.settings.change == null && w.settings.period) w.settings.change = w.settings.period;
         }
         return x;
       }
@@ -395,7 +465,9 @@
     if (s.level === 'brigade') chips.push(el('span', { class: 'chip', text: 'Офіційні сторінки' }));
     if (s.level === 'unit') chips.push(el('span', { class: 'chip', text: 'Підрозділи' }));
     if (W[w.type].fields.includes('metric') && s.metric && s.metric !== 'f') chips.push(el('span', { class: 'chip', text: METRICS[s.metric] }));
-    if (W[w.type].fields.includes('period') && s.period) chips.push(el('span', { class: 'chip', text: s.period + ' дн.' }));
+    if (W[w.type].fields.includes('period') && s.period) chips.push(el('span', { class: 'chip', text: 'Період ' + s.period + ' дн.' }));
+    const ch = W[w.type].fields.includes('change') ? s.change : W[w.type].fields.includes('compare') ? s.compare : 0;
+    if (ch) chips.push(el('span', { class: 'chip', text: 'Зміна ' + periodWord(ch) }));
     return el('div', { class: 'w-chips', 'aria-label': 'Активні фільтри' }, chips);
   }
 
@@ -451,12 +523,13 @@
       case 'level': return sel('Які сторінки', [['all', 'Бригада і підрозділи'], ['brigade', 'Лише офіційні сторінки бригади'], ['unit', 'Лише підрозділи']]);
       case 'verified': return el('label', { class: 'chk' }, el('input', { type: 'checkbox', name, checked: !!s.verified }), el('span', { text: 'Лише підтверджені акаунти' }));
       case 'metric': return sel('Показник', Object.entries(METRICS));
-      case 'compare': return sel('Порівняти з', [[7, '7 днів тому'], [30, '30 днів тому'], [90, '90 днів тому']]);
+      case 'compare': return sel('Показувати зміну', [[7, 'За тиждень'], [30, 'За місяць'], [90, 'За 3 місяці']]);
       case 'groupBy': return sel('Групувати за', [['brigade', 'Бригадою'], ['platform', 'Платформою'], ['unit', 'Підрозділом'], ['account', 'Акаунтом'], ['none', 'Разом однією лінією']]);
       case 'split': return sel('Колір / розбивка', [['brigade', 'За бригадою'], ['platform', 'За платформою'], ['none', 'Без розбивки']]);
       case 'bucket': return sel('Крок', [['day', 'День'], ['week', 'Тиждень'], ['month', 'Місяць']]);
       case 'period': return sel('Період', [[0, 'Увесь час'], [30, '30 днів'], [90, '90 днів'], [365, 'Рік']]);
       case 'rankOf': return sel('Що рейтингувати', [['account', 'Окремі акаунти'], ['brigade', 'Бригади (сума акаунтів)']]);
+      case 'change': return sel('Показувати зміну', [[0, 'Не показувати'], [7, 'За тиждень'], [30, 'За місяць'], [90, 'За 3 місяці']]);
       case 'rankBy': return sel('Сортувати за', [['value', 'Кількістю'], ['growth', 'Приростом за період']]);
       case 'limit': return sel('Скільки показати', [[5, '5'], [10, '10'], [20, '20'], [50, '50']]);
       default: return null;
@@ -467,7 +540,7 @@
     for (const f of fields) {
       if (['brigades', 'platforms'].includes(f)) out[f] = [...form.querySelectorAll(`input[name="${f}"]:checked`)].map((i) => i.value);
       else if (f === 'verified') out[f] = form.querySelector('input[name="verified"]').checked;
-      else { const i = form.querySelector(`[name="${f}"]`); if (i) out[f] = ['compare', 'period', 'limit'].includes(f) ? +i.value : i.value; }
+      else { const i = form.querySelector(`[name="${f}"]`); if (i) out[f] = ['compare', 'period', 'limit', 'change'].includes(f) ? +i.value : i.value; }
     }
     return out;
   }
