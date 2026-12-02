@@ -175,9 +175,16 @@ def main():
             report[a["id"]] = {"ok": False, "error": type(e).__name__ + ": " + str(e)[:120]}
         time.sleep(1.5)
 
+    # Keep values already stored for today (e.g. added by hand) and overlay the new ones.
+    old = next((s for s in hist["snapshots"] if s["date"] == today), None)
     snaps = [s for s in hist["snapshots"] if s["date"] != today]
+    if old:
+        merged = old.get("v", {})
+        for k, v in values.items():
+            merged.setdefault(k, {}).update(v)
+        values = merged
     if values:
-        snaps.append({"date": today, "source": "auto", "v": values})
+        snaps.append({"date": today, "source": "auto" if not old else old.get("source", "auto"), "v": values})
     snaps.sort(key=lambda s: s["date"])
     hist["snapshots"] = snaps
     with open(hist_path, "w", encoding="utf-8") as f:
