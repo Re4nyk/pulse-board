@@ -1,0 +1,116 @@
+{
+ "at": "2026-12-02T11:26:52Z",
+ "ok": 11,
+ "total": 30,
+ "accounts": {
+  "fb:54OMBr": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "ig:54_ombr": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "yt:54OMBrigade": {
+   "ok": true
+  },
+  "x:54ombr10974": {
+   "ok": false,
+   "error": "платформа без публічного лічильника"
+  },
+  "fb:profile.php?id=61573510380300": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "ig:1mb54ombr.army": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "yt:1mb54ombr": {
+   "ok": true
+  },
+  "tg:mb54ombr": {
+   "ok": true
+  },
+  "ig:54_incognito__battalion": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "tg:incognitogroup_live": {
+   "ok": true
+  },
+  "fb:bbcnk54": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "ig:bbcnk54": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "yt:bbcnk54": {
+   "ok": true
+  },
+  "tg:bbcnk54": {
+   "ok": true
+  },
+  "x:bbcnk54": {
+   "ok": false,
+   "error": "платформа без публічного лічильника"
+  },
+  "ig:skylock54ombr": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:medrota54ombr.official": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "ig:medcompany.54mech_brigade": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "fb:spectr54ombr": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "ig:spectr54.army": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "tt:54_ombr": {
+   "ok": true
+  },
+  "fb:56brigade": {
+   "ok": false,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  "ig:56brigade": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "yt:brigade56": {
+   "ok": true
+  },
+  "tg:brigade56_official": {
+   "ok": true
+  },
+  "ig:1sb56ompbr": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "ig:adamahawar": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "tg:AdamakhaBBpS": {
+   "ok": true
+  },
+  "ig:56snipers_ua": {
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
+  },
+  "tt:56brigade": {
+   "ok": true
+  }
+ }
+}
