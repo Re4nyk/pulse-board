@@ -6,6 +6,7 @@
   'use strict';
   const CFG = window.PULSE_CONFIG || { dataBase: 'data/', auth: null };
   const STORE = 'pulse.layout.v1';
+  const LAYOUT_VER = 2;
   const PLATFORMS = ['Facebook', 'Instagram', 'Telegram', 'YouTube', 'TikTok', 'Threads', 'X'];
   const PLATFORM_COLORS = {
     Facebook: '#4c7bea', Instagram: '#d9468f', Telegram: '#2aa3d9', YouTube: '#e5483b',
@@ -79,7 +80,7 @@
   function pick(f) {
     f = { ...defaultFilter(), ...(f || {}) };
     return D.accounts.filter((a) =>
-      (a.group || 'ours') === f.group &&
+      ((a.group || 'ours') === f.group || (f.group === 'ua' && a.level === 'brigade')) &&
       (!f.brigades.length || f.brigades.includes(a.brigade)) &&
       (!f.platforms.length || f.platforms.includes(a.platform)) &&
       (f.level === 'all' || a.level === f.level) &&
@@ -168,15 +169,25 @@
       },
     },
     ranking: {
-      name: 'Рейтинг (топ)', size: { w: 6, h: 5 }, fields: [...F_COMMON, 'metric', 'rankBy', 'limit', 'period'],
-      defaults: { title: 'Топ акаунтів', metric: 'f', rankBy: 'value', limit: 10, period: 30 },
+      name: 'Рейтинг (топ)', size: { w: 6, h: 5 }, fields: [...F_COMMON, 'metric', 'rankOf', 'rankBy', 'limit', 'period'],
+      defaults: { title: 'Топ акаунтів', metric: 'f', rankOf: 'account', rankBy: 'value', limit: 10, period: 30 },
       render(body, s) {
         const d = lastDate();
         const from = d ? addDays(d, -(s.period || 30)) : null;
-        const rows = pick(s).map((a) => {
+        let rows = pick(s).map((a) => {
           const v = valueAt(a.id, s.metric, d), p = valueAt(a.id, s.metric, from);
-          return { a, v, g: v != null && p != null ? v - p : null };
-        }).filter((r) => r.v != null)
+          return { a, v, g: v != null && p != null ? v - p : null, label: accLabel(a), url: a.url, ours: (a.group || 'ours') === 'ours' };
+        }).filter((r) => r.v != null);
+        if (s.rankOf === 'brigade') {
+          const m = new Map();
+          for (const r of rows) {
+            const b = m.get(r.a.brigade) || { a: r.a, v: 0, g: 0, gn: 0, label: r.a.brigade, url: null, ours: r.ours, parts: [] };
+            b.v += r.v; if (r.g != null) { b.g += r.g; b.gn++; } b.parts.push(r.a.platform + ' ' + short(r.v));
+            m.set(r.a.brigade, b);
+          }
+          rows = [...m.values()].map((b) => ({ ...b, g: b.gn ? b.g : null }));
+        }
+        rows = rows
           .sort((x, y) => (s.rankBy === 'growth' ? (y.g ?? -Infinity) - (x.g ?? -Infinity) : y.v - x.v))
           .slice(0, s.limit);
         if (s.rankBy === 'growth' && rows.every((r) => r.g == null)) {
@@ -189,8 +200,8 @@
           return el('li', {},
             el('span', { class: 'rank-n', text: String(i + 1) }),
             el('span', { class: 'rank-name' },
-              el('a', { href: /^https:\/\//.test(r.a.url) ? r.a.url : null, target: '_blank', rel: 'noopener noreferrer', text: accLabel(r.a) }),
-              el('span', { class: 'rank-bar', style: `width:${(Math.abs(x || 0) / max) * 100}%;background:${brigadeColor(r.a.brigade)}` })),
+              el('a', { class: r.ours ? 'ours' : null, href: r.url && /^https:\/\//.test(r.url) ? r.url : null, target: '_blank', rel: 'noopener noreferrer', text: r.label, title: r.parts ? r.parts.join(' · ') : null }),
+              el('span', { class: 'rank-bar', style: `width:${(Math.abs(x || 0) / max) * 100}%;background:${r.ours ? brigadeColor(r.a.brigade) : 'var(--muted)'}` })),
             el('span', { class: 'rank-v', text: s.rankBy === 'growth' ? (x == null ? '—' : (x >= 0 ? '+' : '') + fmt(x)) : short(x) }));
         })));
         if (!rows.length) body.replaceChildren(el('p', { class: 'muted', text: 'Немає акаунтів за цими фільтрами.' }));
@@ -226,12 +237,14 @@
         const st = D.status;
         if (!st) { body.replaceChildren(el('p', { class: 'muted', text: 'Автоматичний збір ще не запускався. Поточні цифри внесено вручну.' })); return; }
         const by = {};
-        for (const a of D.accounts) { const r = st.accounts[a.id]; if (!r) continue; const b = (by[a.platform] ||= { ok: 0, n: 0, err: [] }); b.n++; if (r.ok) b.ok++; else b.err.push(a.handle); }
+        for (const a of D.accounts) { const r = st.accounts[a.id]; if (!r) continue; const b = (by[a.platform] ||= { ok: 0, n: 0, err: [], manual: 0 }); if (r.manual) { b.manual++; continue; } b.n++; if (r.ok) b.ok++; else b.err.push(a.handle); }
         body.replaceChildren(
           el('p', { class: 'muted', text: `Останній запуск: ${new Date(st.at).toLocaleString('uk-UA')}. Зібрано ${st.ok} з ${st.total}.` }),
           el('ul', { class: 'status' }, Object.entries(by).map(([p, b]) =>
-            el('li', {}, el('span', { class: 'dot ' + (b.ok === b.n ? 'ok' : b.ok ? 'warn' : 'bad') }), el('b', { text: p }),
-              el('span', { text: ` ${b.ok}/${b.n}` }), b.err.length ? el('span', { class: 'muted', text: ' · без даних: ' + b.err.join(', ') }) : null))));
+            b.manual && !b.n
+              ? el('li', {}, el('span', { class: 'dot warn' }), el('b', { text: p }), el('span', { class: 'muted', text: ` ${b.manual} акаунт(ів) оновлюються вручну, автоматично платформа не віддає дані` }))
+              : el('li', {}, el('span', { class: 'dot ' + (b.ok === b.n ? 'ok' : b.ok ? 'warn' : 'bad') }), el('b', { text: p }),
+                el('span', { text: ` ${b.ok}/${b.n}` }), b.err.length ? el('span', { class: 'muted', text: ' · без даних: ' + b.err.slice(0, 8).join(', ') + (b.err.length > 8 ? ` і ще ${b.err.length - 8}` : '') }) : null))));
       },
     },
     note: {
@@ -270,6 +283,7 @@
   function defaultLayout() {
     const off = { level: 'brigade' };
     return {
+      ver: LAYOUT_VER,
       active: 'overview',
       tabs: [
         { id: 'overview', name: 'Огляд', widgets: [
@@ -296,8 +310,10 @@
           W_('table', { x: 6, y: 6, w: 6, h: 5 }, { title: 'Акаунти підрозділів', level: 'unit' }),
         ] },
         { id: 'ukraine', name: 'Україна: топ-20', widgets: [
-          W_('ranking', { x: 0, y: 0, w: 6, h: 7 }, { title: 'Топ-20 акаунтів бригад України', group: 'ua', limit: 20, verified: false }),
-          W_('bar', { x: 6, y: 0, w: 6, h: 7 }, { title: 'Бригади України за підписниками', group: 'ua', groupBy: 'brigade', split: 'platform', verified: false }),
+          W_('ranking', { x: 0, y: 0, w: 6, h: 9 }, { title: 'Топ-20 бригад України (усі платформи)', group: 'ua', rankOf: 'brigade', limit: 20, verified: false }),
+          W_('ranking', { x: 6, y: 0, w: 6, h: 9 }, { title: 'Топ-20 бригад у Telegram', group: 'ua', rankOf: 'brigade', platforms: ['Telegram'], limit: 20, verified: false }),
+          W_('ranking', { x: 0, y: 9, w: 6, h: 9 }, { title: 'Топ-20 бригад на YouTube', group: 'ua', rankOf: 'brigade', platforms: ['YouTube'], limit: 20, verified: false }),
+          W_('ranking', { x: 6, y: 9, w: 6, h: 9 }, { title: 'Найбільший приріст за 30 днів', group: 'ua', rankOf: 'brigade', rankBy: 'growth', limit: 20, verified: false }),
         ] },
         { id: 'all', name: 'Таблиця', widgets: [
           W_('table', { x: 0, y: 0, w: 12, h: 8 }, { title: 'Усі акаунти', verified: false }),
@@ -308,7 +324,19 @@
   }
   let S;
   function loadLayout() {
-    try { const x = JSON.parse(localStorage.getItem(STORE)); if (x && Array.isArray(x.tabs) && x.tabs.length) return x; } catch (e) { /* fall through */ }
+    try {
+      const x = JSON.parse(localStorage.getItem(STORE));
+      if (x && Array.isArray(x.tabs) && x.tabs.length) {
+        if ((x.ver || 1) < LAYOUT_VER) {
+          // v2: the Ukraine tab got real widgets; replace the old empty one.
+          const fresh = defaultLayout().tabs.find((t) => t.id === 'ukraine');
+          const i = x.tabs.findIndex((t) => t.id === 'ukraine');
+          if (i >= 0) x.tabs[i] = fresh; else x.tabs.push(fresh);
+          x.ver = LAYOUT_VER;
+        }
+        return x;
+      }
+    } catch (e) { /* fall through */ }
     return defaultLayout();
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* private mode */ } }
@@ -354,6 +382,23 @@
     if (!ws.length) host.append(el('p', { class: 'empty', text: 'Вкладка порожня. Натисніть «Редагувати», потім «+ Віджет».' }));
   }
 
+  const P_SHORT = { Facebook: 'FB', Instagram: 'IG', Telegram: 'TG', YouTube: 'YT', TikTok: 'TT', Threads: 'Th', X: 'X' };
+  function filterChips(w) {
+    const s = { ...W[w.type].defaults, ...defaultFilter(), ...w.settings };
+    if (!W[w.type].fields.includes('platforms')) return null;
+    const chips = [];
+    if (s.platforms && s.platforms.length) {
+      for (const p of s.platforms) chips.push(el('span', { class: 'chip plat', style: `--c:${PLATFORM_COLORS[p] || 'var(--muted)'}`, title: p, text: P_SHORT[p] || p }));
+    } else chips.push(el('span', { class: 'chip', text: 'Усі платформи' }));
+    if (s.group === 'ua') chips.push(el('span', { class: 'chip', text: 'Бригади України' }));
+    if (s.brigades && s.brigades.length) chips.push(el('span', { class: 'chip', text: s.brigades.join(', ') }));
+    if (s.level === 'brigade') chips.push(el('span', { class: 'chip', text: 'Офіційні сторінки' }));
+    if (s.level === 'unit') chips.push(el('span', { class: 'chip', text: 'Підрозділи' }));
+    if (W[w.type].fields.includes('metric') && s.metric && s.metric !== 'f') chips.push(el('span', { class: 'chip', text: METRICS[s.metric] }));
+    if (W[w.type].fields.includes('period') && s.period) chips.push(el('span', { class: 'chip', text: s.period + ' дн.' }));
+    return el('div', { class: 'w-chips', 'aria-label': 'Активні фільтри' }, chips);
+  }
+
   function mobileSize(w) { return { w: w.d.w <= 4 ? 2 : 4, h: w.d.h }; }
 
   function addWidgetEl(w) {
@@ -367,6 +412,7 @@
         el('span', { class: 'w-tools' },
           el('button', { class: 'w-btn', 'aria-label': 'Налаштувати', text: '⚙', onclick: () => editWidget(w) }),
           el('button', { class: 'w-btn', 'aria-label': 'Видалити', text: '✕', onclick: () => removeWidget(w) }))),
+      filterChips(w),
       body);
     item.append(content);
     $('#grid').append(item);
@@ -410,6 +456,7 @@
       case 'split': return sel('Колір / розбивка', [['brigade', 'За бригадою'], ['platform', 'За платформою'], ['none', 'Без розбивки']]);
       case 'bucket': return sel('Крок', [['day', 'День'], ['week', 'Тиждень'], ['month', 'Місяць']]);
       case 'period': return sel('Період', [[0, 'Увесь час'], [30, '30 днів'], [90, '90 днів'], [365, 'Рік']]);
+      case 'rankOf': return sel('Що рейтингувати', [['account', 'Окремі акаунти'], ['brigade', 'Бригади (сума акаунтів)']]);
       case 'rankBy': return sel('Сортувати за', [['value', 'Кількістю'], ['growth', 'Приростом за період']]);
       case 'limit': return sel('Скільки показати', [[5, '5'], [10, '10'], [20, '20'], [50, '50']]);
       default: return null;

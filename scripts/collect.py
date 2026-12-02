@@ -64,11 +64,11 @@ def meta(page, prop):
 
 def telegram(a):
     out = {}
-    page = get("https://t.me/" + a["handle"])
+    page = get("https://t.me/" + urllib.parse.quote(a["handle"]))
     m = re.search(r'tgme_page_extra">\s*([\d\s,]+)\s*(subscribers|members)', page)
     if m:
         out["f"] = num(m.group(1))
-    s = get("https://t.me/s/" + a["handle"])
+    s = get("https://t.me/s/" + urllib.parse.quote(a["handle"]))
     if "f" not in out:
         m = re.search(r'counter_value">([^<]+)</span>\s*<span class="counter_type">subscribers', s)
         if m:
@@ -83,7 +83,8 @@ def telegram(a):
 def youtube(a):
     key = os.environ.get("YT_API_KEY")
     if key:
-        q = urllib.parse.urlencode({"part": "statistics", "forHandle": a["handle"], "key": key})
+        sel = {"id": a["handle"].split("/", 1)[1]} if a["handle"].startswith("channel/") else {"forHandle": a["handle"]}
+        q = urllib.parse.urlencode({"part": "statistics", **sel, "key": key})
         d = json.loads(get("https://www.googleapis.com/youtube/v3/channels?" + q))
         st = (d.get("items") or [{}])[0].get("statistics") or {}
         out = {}
@@ -95,7 +96,7 @@ def youtube(a):
             out["vc"] = int(st["videoCount"])
         if out:
             return out
-    page = get("https://www.youtube.com/%s/about" % a["handle"], {"Cookie": "CONSENT=YES+1"})
+    page = get("https://www.youtube.com/%s/about" % urllib.parse.quote(a["handle"], safe="@/"), {"Cookie": "CONSENT=YES+1"})
     out = {}
     for pat, k in ((r'"subscriberCountText":"([^"]*)"', "f"), (r'"viewCountText":"([^"]*)"', "tv"),
                    (r'"videoCountText":"([^"]*)"', "vc")):
@@ -133,7 +134,7 @@ def facebook(a):
 
 
 def tiktok(a):
-    page = get("https://www.tiktok.com/@" + a["handle"])
+    page = get("https://www.tiktok.com/@" + urllib.parse.quote(a["handle"]))
     out = {}
     for pat, k in ((r'"followerCount":(\d+)', "f"), (r'"heartCount":(\d+)', "likes"), (r'"videoCount":(\d+)', "vc")):
         m = re.search(pat, page)
@@ -144,6 +145,9 @@ def tiktok(a):
 
 COLLECTORS = {"Telegram": telegram, "YouTube": youtube, "Instagram": instagram,
               "Threads": threads, "Facebook": facebook, "TikTok": tiktok}
+# Facebook and Instagram refuse automated reads from GitHub's servers (2026-12-02),
+# so they are not requested here; their numbers are updated by hand or via the Meta API.
+SKIP = {"Facebook", "Instagram", "X"}
 
 
 def main():
@@ -154,6 +158,9 @@ def main():
     values, report = {}, {}
     for a in cfg["accounts"]:
         fn = COLLECTORS.get(a["platform"])
+        if a["platform"] in SKIP:
+            report[a["id"]] = {"ok": False, "manual": True, "error": "оновлюється вручну"}
+            continue
         if not fn:
             report[a["id"]] = {"ok": False, "error": "платформа без публічного лічильника"}
             continue
