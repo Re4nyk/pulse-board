@@ -6,7 +6,7 @@
   'use strict';
   const CFG = window.PULSE_CONFIG || { dataBase: 'data/', auth: null };
   const STORE = 'pulse.layout.v1';
-  const LAYOUT_VER = 2;
+  const LAYOUT_VER = 3;
   const PLATFORMS = ['Facebook', 'Instagram', 'Telegram', 'YouTube', 'TikTok', 'Threads', 'X'];
   const PLATFORM_COLORS = {
     Facebook: '#4c7bea', Instagram: '#d9468f', Telegram: '#2aa3d9', YouTube: '#e5483b',
@@ -227,25 +227,30 @@
           }
           rows = [...m.values()].map((b) => ({ ...b, g: b.gn ? b.g : null }));
         }
-        rows = rows
-          .sort((x, y) => (s.rankBy === 'growth' ? (y.g ?? -Infinity) - (x.g ?? -Infinity) : y.v - x.v))
-          .slice(0, s.limit);
+        const all = rows.sort((x, y) => (s.rankBy === 'growth' ? (y.g ?? -Infinity) - (x.g ?? -Infinity) : y.v - x.v));
+        all.forEach((r, i) => { r.rank = i + 1; });
+        rows = all.slice(0, s.limit);
+        // Always show our own brigades, even when they are outside the top N.
+        const pinned = s.group === 'ua' ? all.slice(s.limit).filter((r) => r.ours) : [];
         if (s.rankBy === 'growth' && rows.every((r) => r.g == null)) {
           body.replaceChildren(el('p', { class: 'muted', text: historyNote(days) || 'Приріст з\u2019явиться, коли накопичиться історія щоденних оновлень.' }));
           return;
         }
         const max = Math.max(1, ...rows.map((r) => (s.rankBy === 'growth' ? Math.abs(r.g || 0) : r.v)));
-        body.replaceChildren(el('ol', { class: 'rank' }, rows.map((r, i) => {
+        const item = (r) => {
           const x = s.rankBy === 'growth' ? r.g : r.v;
-          return el('li', {},
-            el('span', { class: 'rank-n', text: String(i + 1) }),
+          return el('li', { class: r.ours && s.group === 'ua' ? 'mine' : null },
+            el('span', { class: 'rank-n', text: String(r.rank) }),
             el('span', { class: 'rank-name' },
               el('a', { class: r.ours ? 'ours' : null, href: r.url && /^https:\/\//.test(r.url) ? r.url : null, target: '_blank', rel: 'noopener noreferrer', text: r.label, title: r.parts ? r.parts.join(' · ') : null }),
               el('span', { class: 'rank-bar', style: `width:${(Math.abs(x || 0) / max) * 100}%;background:${r.ours ? brigadeColor(r.a.brigade) : 'var(--muted)'}` })),
             el('span', { class: 'rank-v' },
               s.rankBy === 'growth' ? deltaEl(x, days || 30) : el('span', { text: short(x) }),
               s.rankBy !== 'growth' && s.change ? deltaEl(r.g, s.change, 'small') : null));
-        })));
+        };
+        body.replaceChildren(el('ol', { class: 'rank' }, rows.map(item),
+          pinned.length ? el('li', { class: 'rank-sep', 'aria-hidden': 'true' }, el('span', { text: `… ще ${all.length - s.limit} у рейтингу` })) : null,
+          pinned.map(item)));
         if (!rows.length) body.replaceChildren(el('p', { class: 'muted', text: 'Немає акаунтів за цими фільтрами.' }));
       },
     },
@@ -377,10 +382,10 @@
           W_('table', { x: 6, y: 6, w: 6, h: 5 }, { title: 'Акаунти підрозділів', level: 'unit' }),
         ] },
         { id: 'ukraine', name: 'Україна: топ-20', widgets: [
-          W_('ranking', { x: 0, y: 0, w: 6, h: 9 }, { title: 'Топ-20 бригад України (усі платформи)', group: 'ua', rankOf: 'brigade', limit: 20, verified: false }),
-          W_('ranking', { x: 6, y: 0, w: 6, h: 9 }, { title: 'Топ-20 бригад у Telegram', group: 'ua', rankOf: 'brigade', platforms: ['Telegram'], limit: 20, verified: false }),
-          W_('ranking', { x: 0, y: 9, w: 6, h: 9 }, { title: 'Топ-20 бригад на YouTube', group: 'ua', rankOf: 'brigade', platforms: ['YouTube'], limit: 20, verified: false }),
-          W_('ranking', { x: 6, y: 9, w: 6, h: 9 }, { title: 'Найбільший приріст за 30 днів', group: 'ua', rankOf: 'brigade', rankBy: 'growth', change: 30, limit: 20, verified: false }),
+          W_('ranking', { x: 0, y: 0, w: 6, h: 12 }, { title: 'Топ-20 бригад України (усі платформи)', group: 'ua', rankOf: 'brigade', limit: 20, verified: false }),
+          W_('ranking', { x: 6, y: 0, w: 6, h: 12 }, { title: 'Топ-20 бригад у Telegram', group: 'ua', rankOf: 'brigade', platforms: ['Telegram'], limit: 20, verified: false }),
+          W_('ranking', { x: 0, y: 12, w: 6, h: 12 }, { title: 'Топ-20 бригад на YouTube', group: 'ua', rankOf: 'brigade', platforms: ['YouTube'], limit: 20, verified: false }),
+          W_('ranking', { x: 6, y: 12, w: 6, h: 12 }, { title: 'Найбільший приріст за 30 днів', group: 'ua', rankOf: 'brigade', rankBy: 'growth', change: 30, limit: 20, verified: false }),
         ] },
         { id: 'all', name: 'Таблиця', widgets: [
           W_('table', { x: 0, y: 0, w: 12, h: 8 }, { title: 'Усі акаунти', verified: false }),
