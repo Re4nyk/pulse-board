@@ -128,7 +128,7 @@
   const periodWord = (days) => (days === 7 ? 'за тиждень' : days === 30 ? 'за місяць' : `за ${days} дн.`);
   function deltaEl(x, days, cls = '') {
     if (!days) return null;
-    if (x == null) return el('span', { class: 'delta none ' + cls, title: `Зміна ${periodWord(days)} з'явиться, коли накопичиться історія`, text: '…' });
+    if (x == null) return cls.includes('show-none') ? el('span', { class: 'delta none ' + cls, text: 'ще немає історії' }) : null;
     return el('span', { class: 'delta ' + (x > 0 ? 'up' : x < 0 ? 'down' : 'flat') + ' ' + cls, title: `Зміна ${periodWord(days)}`, text: signed(x) });
   }
   function historyNote(days) {
@@ -173,7 +173,7 @@
         })).filter((d) => d.data.some((v) => v != null));
         const foot = s.change ? el('div', { class: 'deltas' },
           el('span', { class: 'muted', text: 'Зміна ' + periodWord(s.change) + ':' }),
-          sets.map((d) => el('span', { class: 'delta-item' }, el('i', { style: `background:${d.borderColor}` }), el('span', { text: d.label + ' ' }), deltaEl(d.delta, s.change)))) : null;
+          sets.map((d) => el('span', { class: 'delta-item' }, el('i', { style: `background:${d.borderColor}` }), el('span', { text: d.label + ' ' }), deltaEl(d.delta, s.change, 'show-none')))) : null;
         chart(ctx, body, { type: 'line', data: { labels: xs.map(ddmm), datasets: sets } },
           xs.length < 2 ? 'Поки є лише один знімок. Лінія з’явиться після наступних оновлень.' : historyNote(s.change), foot);
       },
