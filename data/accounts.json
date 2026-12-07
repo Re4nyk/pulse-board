@@ -4256,6 +4256,19 @@
    "title_en": "59th Assault Brigade"
   },
   {
+   "id": "tg:stepovi_hyzhaky_59",
+   "group": "ua",
+   "brigade": "59 ОШБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Telegram",
+   "handle": "stepovi_hyzhaky_59",
+   "url": "https://t.me/stepovi_hyzhaky_59",
+   "verified": true,
+   "source": "https://militaryland.net/ukraine/armed-forces/59th-motorized-brigade/",
+   "title_en": "59th Assault Brigade"
+  },
+  {
    "id": "tt:59.ompbr",
    "group": "ua",
    "brigade": "59 ОШБр",

@@ -1,7 +1,7 @@
 {
- "at": "2026-12-06T05:30:34Z",
- "ok": 227,
- "total": 545,
+ "at": "2026-12-07T05:05:46Z",
+ "ok": 228,
+ "total": 546,
  "accounts": {
   "fb:54OMBr": {
    "ok": false,
@@ -1361,6 +1361,9 @@
    "error": "оновлюється вручну"
   },
   "yt:@59brigade": {
+   "ok": true
+  },
+  "tg:stepovi_hyzhaky_59": {
    "ok": true
   },
   "tt:59.ompbr": {
