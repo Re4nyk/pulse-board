@@ -577,14 +577,14 @@
    "title_en": "68th Airmobile Brigade"
   },
   {
-   "id": "x:68oebr",
+   "id": "x:airmobile68",
    "group": "ua",
    "brigade": "68 ОАеМБр",
    "unit": "Бригада (штаб)",
    "level": "brigade",
    "platform": "X",
-   "handle": "68oebr",
-   "url": "https://x.com/68oebr",
+   "handle": "airmobile68",
+   "url": "https://x.com/airmobile68",
    "verified": true,
    "source": "https://militaryland.net/ukraine/air-assault-forces/68th-airmobile-brigade/",
    "title_en": "68th Airmobile Brigade"
@@ -603,14 +603,14 @@
    "title_en": "68th Airmobile Brigade"
   },
   {
-   "id": "tg:jagers68",
+   "id": "tg:airmobile68",
    "group": "ua",
    "brigade": "68 ОАеМБр",
    "unit": "Бригада (штаб)",
    "level": "brigade",
    "platform": "Telegram",
-   "handle": "jagers68",
-   "url": "https://t.me/jagers68",
+   "handle": "airmobile68",
+   "url": "https://t.me/airmobile68",
    "verified": true,
    "source": "https://militaryland.net/ukraine/air-assault-forces/68th-airmobile-brigade/",
    "title_en": "68th Airmobile Brigade"
@@ -5621,14 +5621,14 @@
    "title_en": "103rd Territorial Defense Brigade"
   },
   {
-   "id": "yt:@103ОБрТрО",
+   "id": "yt:@103obrTrO",
    "group": "ua",
    "brigade": "103 ОБрТрО",
    "unit": "Бригада (штаб)",
    "level": "brigade",
    "platform": "YouTube",
-   "handle": "@103ОБрТрО",
-   "url": "https://www.youtube.com/@103%D0%9E%D0%91%D1%80%D0%A2%D1%80%D0%9E",
+   "handle": "@103obrTrO",
+   "url": "https://www.youtube.com/@103obrTrO",
    "verified": true,
    "source": "https://militaryland.net/ukraine/territorial-defense-forces/103rd-territorial-defense-brigade/",
    "title_en": "103rd Territorial Defense Brigade"

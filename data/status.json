@@ -1,6 +1,6 @@
 {
- "at": "2026-12-13T06:28:39Z",
- "ok": 228,
+ "at": "2026-12-14T05:41:13Z",
+ "ok": 230,
  "total": 546,
  "accounts": {
   "fb:54OMBr": {
@@ -208,7 +208,7 @@
    "manual": true,
    "error": "оновлюється вручну"
   },
-  "x:68oebr": {
+  "x:airmobile68": {
    "ok": false,
    "manual": true,
    "error": "оновлюється вручну"
@@ -216,9 +216,8 @@
   "yt:@68-brigade": {
    "ok": true
   },
-  "tg:jagers68": {
-   "ok": false,
-   "error": "лічильник не знайдено на сторінці"
+  "tg:airmobile68": {
+   "ok": true
   },
   "tt:68brigade": {
    "ok": true
@@ -1796,9 +1795,8 @@
    "manual": true,
    "error": "оновлюється вручну"
   },
-  "yt:@103ОБрТрО": {
-   "ok": false,
-   "error": "HTTPError: HTTP Error 404: Not Found"
+  "yt:@103obrTrO": {
+   "ok": true
   },
   "tg:oboronalviv": {
    "ok": true
