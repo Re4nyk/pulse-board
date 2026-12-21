@@ -25,7 +25,7 @@ INDEXES = [
     "/ukraine/special-troops/", "/ukraine/",
 ]
 # Our brigades are tracked in detail under group "ours".
-OURS = {"54th-mechanized-brigade", "56th-motorized-brigade"}
+OURS = {"44th-mechanized-brigade"}
 # Non-combat formations are left out of the ranking.
 SKIP = re.compile(r"support|missile|anti-aircraft|security-and-maintenance|artillery-recon")
 PLATFORM = [

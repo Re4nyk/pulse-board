@@ -6,7 +6,7 @@
   'use strict';
   const CFG = window.PULSE_CONFIG || { dataBase: 'data/', auth: null };
   const STORE = 'pulse.layout.v1';
-  const LAYOUT_VER = 3;
+  const LAYOUT_VER = 4;
   const PLATFORMS = ['Facebook', 'Instagram', 'Telegram', 'YouTube', 'TikTok', 'Threads', 'X'];
   const PLATFORM_COLORS = {
     Facebook: '#4c7bea', Instagram: '#d9468f', Telegram: '#2aa3d9', YouTube: '#e5483b',
@@ -359,11 +359,11 @@
       active: 'overview',
       tabs: [
         { id: 'overview', name: 'Огляд', widgets: [
-          W_('line', { x: 0, y: 0, w: 12, h: 4 }, { title: 'Офіційні сторінки: підписники по тижнях', ...off, groupBy: 'brigade', bucket: 'week' }),
-          W_('kpi', { x: 0, y: 4, w: 3, h: 2 }, { title: '54 ОМБр · офіційні сторінки', brigades: ['54 ОМБр'], ...off }),
-          W_('kpi', { x: 3, y: 4, w: 3, h: 2 }, { title: '56 ОМПБр · офіційні сторінки', brigades: ['56 ОМПБр'], ...off }),
-          W_('kpi', { x: 6, y: 4, w: 3, h: 2 }, { title: '54 ОМБр · з підрозділами', brigades: ['54 ОМБр'] }),
-          W_('kpi', { x: 9, y: 4, w: 3, h: 2 }, { title: '56 ОМПБр · з підрозділами', brigades: ['56 ОМПБр'] }),
+          W_('line', { x: 0, y: 0, w: 12, h: 4 }, { title: 'Підписники по тижнях: бригада і підрозділи', groupBy: 'unit', bucket: 'week' }),
+          W_('kpi', { x: 0, y: 4, w: 3, h: 2 }, { title: '44 ОМБр · офіційні сторінки', brigades: ['44 ОМБр'], ...off }),
+          W_('kpi', { x: 3, y: 4, w: 3, h: 2 }, { title: '44 ОМБр · з підрозділами', brigades: ['44 ОМБр'] }),
+          W_('kpi', { x: 6, y: 4, w: 3, h: 2 }, { title: 'Telegram · разом', platforms: ['Telegram'] }),
+          W_('kpi', { x: 9, y: 4, w: 3, h: 2 }, { title: 'Перегляди YouTube', platforms: ['YouTube'], metric: 'tv' }),
           W_('bar', { x: 0, y: 6, w: 6, h: 4 }, { title: 'Офіційні сторінки за платформами', ...off }),
           W_('ranking', { x: 6, y: 6, w: 6, h: 4 }, { title: 'Топ-10 акаунтів', limit: 10 }),
         ] },
@@ -399,6 +399,10 @@
     try {
       const x = JSON.parse(localStorage.getItem(STORE));
       if (x && Array.isArray(x.tabs) && x.tabs.length) {
+        if ((x.ver || 1) < 4) {
+          // v4: the dashboard moved to 44 ОМБр; saved layouts still point at the old brigades.
+          return defaultLayout();
+        }
         if ((x.ver || 1) < LAYOUT_VER) {
           // v2: the Ukraine tab got real widgets; replace the old empty one.
           const fresh = defaultLayout().tabs.find((t) => t.id === 'ukraine');
@@ -522,7 +526,7 @@
     switch (name) {
       case 'title': return el('label', { class: 'fld' }, el('span', { text: 'Назва' }), el('input', { name, value: s.title || '' }));
       case 'text': return el('label', { class: 'fld' }, el('span', { text: 'Текст' }), el('textarea', { name, rows: 4, text: s.text || '' }));
-      case 'group': return sel('Набір акаунтів', [['ours', '54 і 56 бригади'], ['ua', 'Бригади України (топ)']]);
+      case 'group': return sel('Набір акаунтів', [['ours', '44 ОМБр'], ['ua', 'Бригади України (топ)']]);
       case 'brigades': return multi('Бригади', [...new Set(D.accounts.filter((a) => (a.group || 'ours') === (s.group || 'ours')).map((a) => a.brigade))], 'Нічого не вибрано = усі');
       case 'platforms': return multi('Платформи', PLATFORMS, 'Нічого не вибрано = усі');
       case 'level': return sel('Які сторінки', [['all', 'Бригада і підрозділи'], ['brigade', 'Лише офіційні сторінки бригади'], ['unit', 'Лише підрозділи']]);
