@@ -44,6 +44,30 @@
    "source": "https://militaryland.net/ukraine/armed-forces/44th-mechanized-brigade/"
   },
   {
+   "id": "tg:zsu44ombr",
+   "group": "ours",
+   "brigade": "44 ОМБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Telegram",
+   "handle": "zsu44ombr",
+   "url": "https://t.me/zsu44ombr",
+   "verified": false,
+   "source": "https://uk.tgstat.com/channel/@zsu44ombr"
+  },
+  {
+   "id": "fb:155247337660944",
+   "group": "ours",
+   "brigade": "44 ОМБр",
+   "unit": "Бригада (штаб)",
+   "level": "brigade",
+   "platform": "Facebook",
+   "handle": "155247337660944",
+   "url": "https://www.facebook.com/155247337660944",
+   "verified": false,
+   "source": "https://www.medioq.com/UA/Unknown/155247337660944/"
+  },
+  {
    "id": "fb:first.mech.batt",
    "group": "ours",
    "brigade": "44 ОМБр",
@@ -101,7 +125,7 @@
    "handle": "profile.php?id=61563058233233",
    "url": "https://www.facebook.com/profile.php?id=61563058233233",
    "verified": true,
-   "source": "https://militaryland.net/ukraine/armed-forces/44th-mechanized-brigade/"
+   "source": "https://legionnorth.mil.gov.ua/"
   },
   {
    "id": "ig:legion.north",
@@ -113,7 +137,7 @@
    "handle": "legion.north",
    "url": "https://www.instagram.com/legion.north",
    "verified": true,
-   "source": "https://militaryland.net/ukraine/armed-forces/44th-mechanized-brigade/"
+   "source": "https://legionnorth.mil.gov.ua/"
   },
   {
    "id": "yt:@legionnorth",
@@ -125,7 +149,7 @@
    "handle": "@legionnorth",
    "url": "https://www.youtube.com/@legionnorth",
    "verified": true,
-   "source": "https://militaryland.net/ukraine/armed-forces/44th-mechanized-brigade/"
+   "source": "https://legionnorth.mil.gov.ua/"
   },
   {
    "id": "tg:bbc44ombr",
@@ -137,117 +161,7 @@
    "handle": "bbc44ombr",
    "url": "https://t.me/bbc44ombr",
    "verified": true,
-   "source": "https://militaryland.net/ukraine/armed-forces/44th-mechanized-brigade/"
-  },
-  {
-   "id": "fb:54OMBr",
-   "group": "ua",
-   "brigade": "54 ОМБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "Facebook",
-   "handle": "54OMBr",
-   "url": "https://www.facebook.com/54OMBr",
-   "verified": true
-  },
-  {
-   "id": "ig:54_ombr",
-   "group": "ua",
-   "brigade": "54 ОМБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "Instagram",
-   "handle": "54_ombr",
-   "url": "https://www.instagram.com/54_ombr/",
-   "verified": true
-  },
-  {
-   "id": "yt:54OMBrigade",
-   "group": "ua",
-   "brigade": "54 ОМБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "YouTube",
-   "handle": "@54OMBrigade",
-   "url": "https://www.youtube.com/@54OMBrigade",
-   "verified": true
-  },
-  {
-   "id": "x:54ombr10974",
-   "group": "ua",
-   "brigade": "54 ОМБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "X",
-   "handle": "54ombr10974",
-   "url": "https://x.com/54ombr10974",
-   "verified": true
-  },
-  {
-   "id": "tt:54_ombr",
-   "group": "ua",
-   "brigade": "54 ОМБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "TikTok",
-   "handle": "54_ombr",
-   "url": "https://www.tiktok.com/@54_ombr",
-   "verified": false
-  },
-  {
-   "id": "fb:56brigade",
-   "group": "ua",
-   "brigade": "56 ОМПБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "Facebook",
-   "handle": "56brigade",
-   "url": "https://www.facebook.com/56brigade",
-   "verified": true
-  },
-  {
-   "id": "ig:56brigade",
-   "group": "ua",
-   "brigade": "56 ОМПБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "Instagram",
-   "handle": "56brigade",
-   "url": "https://www.instagram.com/56brigade",
-   "verified": true
-  },
-  {
-   "id": "yt:brigade56",
-   "group": "ua",
-   "brigade": "56 ОМПБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "YouTube",
-   "handle": "@brigade56",
-   "url": "https://www.youtube.com/@brigade56",
-   "verified": true
-  },
-  {
-   "id": "tg:brigade56_official",
-   "group": "ua",
-   "brigade": "56 ОМПБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "Telegram",
-   "handle": "brigade56_official",
-   "url": "https://t.me/brigade56_official",
-   "verified": true
-  },
-  {
-   "id": "tt:56brigade",
-   "group": "ua",
-   "brigade": "56 ОМПБр",
-   "unit": "Бригада (штаб)",
-   "level": "brigade",
-   "platform": "TikTok",
-   "handle": "56brigade",
-   "url": "https://www.tiktok.com/@56brigade",
-   "verified": false
+   "source": "https://legionnorth.mil.gov.ua/"
   },
   {
    "id": "fb:147oabrDSHV",
