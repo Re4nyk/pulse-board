@@ -147,9 +147,8 @@
       render(body, s) {
         const accs = pick(s), d = lastDate();
         const v = d ? total(accs, s.metric, d) : null;
-        const prev = d ? total(accs, s.metric, addDays(d, -s.compare)) : null;
-        const hasPrev = prev != null && D.snaps.some((x) => x.date <= addDays(d, -s.compare));
-        const delta = hasPrev && v != null ? v - prev : null;
+        // Pair accounts by id, so an account added this week doesn't count as growth.
+        const delta = v != null ? change(accs, s.metric, s.compare) : null;
         body.replaceChildren(
           el('div', { class: 'kpi-num', text: short(v), title: fmt(v) }),
           el('div', { class: 'kpi-sub' },
