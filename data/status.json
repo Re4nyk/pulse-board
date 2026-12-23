@@ -1,8 +1,61 @@
 {
- "at": "2026-12-18T05:07:49Z",
- "ok": 230,
- "total": 546,
+ "at": "2026-12-23T11:07:22Z",
+ "ok": 222,
+ "total": 525,
  "accounts": {
+  "fb:profile.php?id=61552027468600": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:44ombr": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@44ombr": {
+   "ok": true
+  },
+  "tg:zsu44ombr": {
+   "ok": true
+  },
+  "fb:155247337660944": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "fb:first.mech.batt": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:1_mech_batt": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@first_mech_batt": {
+   "ok": true
+  },
+  "tg:first_mech_batt_44ombr": {
+   "ok": true
+  },
+  "fb:profile.php?id=61563058233233": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "ig:legion.north": {
+   "ok": false,
+   "manual": true,
+   "error": "оновлюється вручну"
+  },
+  "yt:@legionnorth": {
+   "ok": true
+  },
+  "tg:bbc44ombr": {
+   "ok": true
+  },
   "fb:147oabrDSHV": {
    "ok": false,
    "manual": true,
@@ -1084,22 +1137,6 @@
   "tg:ombr43": {
    "ok": true
   },
-  "fb:profile.php?id=61552027468600": {
-   "ok": false,
-   "manual": true,
-   "error": "оновлюється вручну"
-  },
-  "ig:44ombr": {
-   "ok": false,
-   "manual": true,
-   "error": "оновлюється вручну"
-  },
-  "yt:@44ombr": {
-   "ok": true
-  },
-  "tg:bbc44ombr": {
-   "ok": true
-  },
   "fb:profile.php?id=100094668439085": {
    "ok": false,
    "manual": true,
@@ -1906,7 +1943,8 @@
    "ok": true
   },
   "tt:120_ob_tro": {
-   "ok": true
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
   },
   "fb:100077884067674": {
    "ok": false,
