@@ -40,7 +40,7 @@
   }
 
   let cfg = null, rows = [], original = '';
-  const brigades = () => [...new Set(['54 ОМБр', '56 ОМПБр', ...rows.map((r) => r.brigade)])];
+  const brigades = () => [...new Set(['44 ОМБр', ...rows.map((r) => r.brigade)])];
 
   function render() {
     const tb = $('#rows');
@@ -129,7 +129,7 @@
     try { const t = localStorage.getItem(TOKEN_KEY); if (t) { $('#token').value = t; $('#remember').checked = true; } } catch (e) { /* ignore */ }
     cfg = await fetch('data/accounts.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json());
     load(cfg);
-    $('#add').addEventListener('click', () => { rows.push({ brigade: '54 ОМБр', unit: 'Бригада (штаб)', url: '', verified: true }); render(); $('#rows tr:last-child input[type=url]').focus(); });
+    $('#add').addEventListener('click', () => { rows.push({ brigade: '44 ОМБр', unit: 'Бригада (штаб)', url: '', verified: true }); render(); $('#rows tr:last-child input[type=url]').focus(); });
     $('#save').addEventListener('click', save);
     $('#run').addEventListener('click', runNow);
     window.addEventListener('beforeunload', (e) => { if (JSON.stringify(rows) !== original) { e.preventDefault(); e.returnValue = ''; } });

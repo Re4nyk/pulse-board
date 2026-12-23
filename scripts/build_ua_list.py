@@ -25,7 +25,9 @@ INDEXES = [
     "/ukraine/special-troops/", "/ukraine/",
 ]
 # Our brigades are tracked in detail under group "ours".
-OURS = {"54th-mechanized-brigade", "56th-motorized-brigade"}
+OURS = {"44th-mechanized-brigade"}
+# Left out of the ranking at the owner's request.
+EXCLUDE = {"54th-mechanized-brigade", "56th-motorized-brigade"}
 # Non-combat formations are left out of the ranking.
 SKIP = re.compile(r"support|missile|anti-aircraft|security-and-maintenance|artillery-recon")
 PLATFORM = [
@@ -90,7 +92,7 @@ def main():
             continue
         for m in re.finditer(r'href="(?:https://militaryland\.net)?(/ukraine/[^"#?]*brigade[^"#?]*/)"', h):
             pages.add(m.group(1))
-    pages = sorted(pg for pg in pages if pg.split("/")[3] not in OURS and not SKIP.search(pg))
+    pages = sorted(pg for pg in pages if pg.split("/")[3] not in OURS | EXCLUDE and not SKIP.search(pg))
     print("brigade pages:", len(pages))
     if len(pages) < 50:
         print("too few pages, keeping the old list")
