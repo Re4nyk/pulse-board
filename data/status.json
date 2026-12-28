@@ -1,7 +1,7 @@
 {
- "at": "2026-12-27T05:07:14Z",
+ "at": "2026-12-28T04:56:04Z",
  "ok": 222,
- "total": 525,
+ "total": 524,
  "accounts": {
   "fb:profile.php?id=61552027468600": {
    "ok": false,
@@ -2157,11 +2157,6 @@
    "ok": true
   },
   "fb:42obrmp": {
-   "ok": false,
-   "manual": true,
-   "error": "оновлюється вручну"
-  },
-  "ig:42obrmp": {
    "ok": false,
    "manual": true,
    "error": "оновлюється вручну"
