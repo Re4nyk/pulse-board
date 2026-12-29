@@ -67,7 +67,8 @@
     try { if ($('#remember').checked && t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ }
     return t;
   }
-  const b64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+  // Byte by byte: spreading the whole file into one call overflows the stack.
+  const b64 = (s) => { let bin = ''; for (const b of new TextEncoder().encode(s)) bin += String.fromCharCode(b); return btoa(bin); };
   const unb64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
   async function gh(path, opts = {}) {
     const r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + path, {
