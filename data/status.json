@@ -1,6 +1,6 @@
 {
- "at": "2026-12-29T06:06:22Z",
- "ok": 222,
+ "at": "2026-12-30T05:15:57Z",
+ "ok": 221,
  "total": 524,
  "accounts": {
   "fb:profile.php?id=61552027468600": {
@@ -935,7 +935,8 @@
    "error": "оновлюється вручну"
   },
   "yt:channel/UC6emPw3KnC8AxfxK2a9fWKw": {
-   "ok": true
+   "ok": false,
+   "error": "лічильник не знайдено на сторінці"
   },
   "tt:29.ovmbr": {
    "ok": true
