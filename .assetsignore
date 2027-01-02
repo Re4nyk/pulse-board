@@ -1,0 +1,14 @@
+# Upload only what the site needs.
+/*
+!/index.html
+!/settings.html
+!/app.js
+!/settings.js
+!/config.js
+!/style.css
+!/icon.svg
+!/icon-180.png
+!/icon-512.png
+!/manifest.webmanifest
+!/data
+!/vendor
